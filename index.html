@@ -1,0 +1,4096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROMANANDREEVICH — Selected Works / Archive 2018–2027</title>
+  <meta name="description" content="Contemporary sculptor and multidisciplinary artist portfolio — ROMANANDREEVICH. Selected works, artist statement, biography, CV, press, and contact." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 645 426'%3E%3Cpath fill='%23111111' fill-rule='evenodd' d='M0,0 H645 V426 H507 V178 L135,343 V426 H0 Z M135,136 H262 L135,192 Z'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts with Cyrillic support: Inter + IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & SWISS-MINIMALIST ARCHITECTURAL SYSTEM
+       ========================================================================== */
+    :root {
+      --font-scale: 1;
+      --photo-grain-opacity: 0.05;
+
+      --bg-paper: #F3F2EE;
+      --bg-panel: #ECEAE4;
+      --bg-strip: #DCDAD3;
+      --hairline: #D4D2CB;
+      --ink: #111111;
+      --ink-muted: #666660;
+      --accent: #C85A32;
+
+      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+      --header-h: clamp(54px, 6.2vh, 62px);
+      --footer-h: clamp(46px, 5.4vh, 58px);
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-wipe: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle museum paper grain over page background */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9000;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* 5% monochrome photographic film grain on every image container */
+    .photo-grain {
+      position: relative;
+    }
+
+    .photo-grain::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      opacity: var(--photo-grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      background-size: 160px 160px;
+      background-repeat: repeat;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover { color: var(--accent); }
+
+    button {
+      font-family: var(--font-mono);
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: color 0.2s ease;
+    }
+
+    button:hover { color: var(--accent); }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ==========================================================================
+       2. ANTI-ALIASED MONOGRAM SCRAMBLE PRELOADER
+       ========================================================================== */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background-color: var(--bg-paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out), filter 0.55s var(--ease-out);
+    }
+
+    .preloader::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(212, 210, 203, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 210, 203, 0.55) 1px, transparent 1px);
+      background-size: 25% 100%, 100% 33.333%;
+    }
+
+    .preloader.is-dissolving {
+      opacity: 0;
+      transform: scale(1.03);
+      filter: blur(4px);
+      pointer-events: none;
+    }
+
+    .preloader-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .preloader-canvas {
+      width: min(360px, 66vw);
+      height: auto;
+      aspect-ratio: 645 / 426;
+      display: block;
+    }
+
+    .preloader-hint {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .preloader-status {
+      position: fixed;
+      right: 3.1%;
+      bottom: 3.2vh;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: clamp(11px, 0.85vw, 14px);
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+
+    .preloader-status-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* ==========================================================================
+       3. DECOUPLED TWO-LAYER CUSTOM ARCHITECTURAL CURSOR (DESKTOP > 1024px)
+       ========================================================================== */
+    @media (hover: hover) and (pointer: fine) and (min-width: 1025px) {
+      body.has-custom-cursor,
+      body.has-custom-cursor a,
+      body.has-custom-cursor button,
+      body.has-custom-cursor .work-card,
+      body.has-custom-cursor .hero-art-wrap,
+      body.has-custom-cursor .way-frame,
+      body.has-custom-cursor .modal-media,
+      body.has-custom-cursor .archive-table tbody tr,
+      body.has-custom-cursor .preloader {
+        cursor: none !important;
+      }
+    }
+
+    #cursor-dot-pos,
+    #cursor-ring-pos {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 99999;
+      opacity: 0;
+      will-change: transform;
+      transition: opacity 0.18s ease;
+    }
+
+    .cursor-dot-visual {
+      width: 6px;
+      height: 6px;
+      margin: -3px 0 0 -3px;
+      background: var(--accent);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .cursor-ring-visual {
+      width: 30px;
+      height: 30px;
+      margin: -15px 0 0 -15px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition:
+        width 0.22s var(--ease-out),
+        height 0.22s var(--ease-out),
+        margin 0.22s var(--ease-out),
+        background-color 0.2s ease,
+        transform 0.14s var(--ease-out);
+    }
+
+    .cursor-ring-visual .cr-corner {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-color: var(--ink);
+      border-style: solid;
+      transition: border-color 0.2s ease, opacity 0.18s ease;
+    }
+
+    .cr-tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; border-color: var(--accent); }
+    .cr-tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+    .cr-bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+    .cr-br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; border-color: var(--accent); }
+
+    .cursor-ring-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+      white-space: nowrap;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .cursor-ring-visual.is-hover {
+      width: 36px;
+      height: 36px;
+      margin: -18px 0 0 -18px;
+      background-color: rgba(200, 90, 50, 0.08);
+    }
+
+    .cursor-ring-visual.is-hover .cr-corner { border-color: var(--accent); }
+
+    .cursor-ring-visual.is-tag {
+      width: auto;
+      min-width: 108px;
+      height: 28px;
+      padding: 0 12px;
+      margin: -14px 0 0 -54px;
+      background-color: var(--accent);
+      border-radius: 2px;
+    }
+
+    .cursor-ring-visual.is-tag .cr-corner { opacity: 0; }
+    .cursor-ring-visual.is-tag .cursor-ring-label { opacity: 1; }
+    .cursor-ring-visual.is-down { transform: scale(0.84); }
+    .cursor-dot-visual.is-down  { transform: scale(1.4); }
+
+    /* ==========================================================================
+       4. FIXED TOP HEADER & MOBILE DROPDOWN MENU
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      z-index: 500;
+      display: grid;
+      grid-template-columns: 37.2% 37.8% 25%;
+      background: var(--bg-paper);
+      border-bottom: 1px solid var(--hairline);
+      font-size: clamp(11.5px, calc(min(0.84vw, 1.48vh) * var(--font-scale)), 15.5px);
+      letter-spacing: 0.02em;
+    }
+
+    .hdr-left {
+      display: flex;
+      align-items: center;
+      gap: 1.2vw;
+      padding: 0 1.8vw 0 3.1%;
+      border-right: 1px solid var(--hairline);
+      min-width: 0;
+    }
+
+    .hdr-brand {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(13px, calc(min(0.98vw, 1.7vh) * var(--font-scale)), 18px);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .hdr-sub {
+      color: var(--ink-muted);
+      font-size: clamp(10.5px, calc(min(0.76vw, 1.35vh) * var(--font-scale)), 14px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hdr-nav {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: clamp(10px, 1.45vw, 26px);
+      padding: 0 1vw;
+      border-right: 1px solid var(--hairline);
+    }
+
+    .hdr-nav-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      font-size: inherit;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .hdr-nav-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    .hdr-nav-btn.is-active::after,
+    .hdr-nav-btn:hover::after { transform: scaleX(1); }
+
+    .hdr-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(14px, 1.8vw, 32px);
+      padding: 0 3.1% 0 1.4vw;
+      background: var(--bg-paper);
+      transition: background-color 0.35s ease;
+    }
+
+    .site-header.is-hero-tint .hdr-right { background: var(--bg-strip); }
+
+    .hdr-vol {
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .lang-btn {
+      font-size: inherit;
+      color: var(--ink-muted);
+      padding-bottom: 1px;
+      border-bottom: 1.5px solid transparent;
+    }
+
+    .lang-btn.is-active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 6px 10px;
+      border: 1px solid var(--hairline);
+      background: var(--bg-paper);
+      white-space: nowrap;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      z-index: 490;
+      background: var(--bg-paper);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 16px 20px 20px;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 14px 32px rgba(17, 17, 17, 0.08);
+    }
+
+    .mobile-drawer.is-open { display: flex; }
+
+    .mobile-drawer-btn {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mobile-drawer-btn:last-child { border-bottom: none; }
+
+    /* ==========================================================================
+       5. DESKTOP 100DVH SWIPE VIEWPORT & TRACK
+       ========================================================================== */
+    .viewport {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .slides-track {
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+      transition: transform 0.72s var(--ease-out);
+    }
+
+    .slide {
+      width: 100%;
+      height: 100dvh;
+      padding-top: var(--header-h);
+      display: grid;
+      grid-template-rows: auto 1fr var(--footer-h);
+      overflow: hidden;
+      background: var(--bg-paper);
+      position: relative;
+    }
+
+    .title-band {
+      border-bottom: 1px solid var(--hairline);
+      padding: clamp(6px, 1.2vh, 16px) 3.1% clamp(6px, 1.1vh, 14px);
+      display: flex;
+      align-items: center;
+      background: var(--bg-paper);
+      position: relative;
+      z-index: 4;
+      overflow: hidden;
+    }
+
+    .title-band::before,
+    .title-band::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--hairline);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .title-band::before { left: 37.2%; }
+    .title-band::after  { left: 75%; }
+
+    .display-title {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-weight: 900;
+      line-height: 0.88;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .slide-footer {
+      display: grid;
+      grid-template-columns: 19.8% 80.2%;
+      border-top: 1px solid var(--hairline);
+      height: var(--footer-h);
+      font-size: clamp(11px, calc(min(0.8vw, 1.42vh) * var(--font-scale)), 15px);
+      letter-spacing: 0.03em;
+      background: var(--bg-paper);
+    }
+
+    .slide-footer--contact {
+      grid-template-columns: 19.8% 1fr auto;
+    }
+
+    .sf-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 1.4vw 0 3.1%;
+      border-right: 1px solid var(--hairline);
+      line-height: 1.28;
+    }
+
+    .sf-center {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 1.5vw;
+      font-size: clamp(10px, calc(min(0.72vw, 1.28vh) * var(--font-scale)), 13.5px);
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .sf-credit-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .sf-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0 3.1% 0 1.4vw;
+      line-height: 1.28;
+      text-align: right;
+    }
+
+    .sf-action {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: inherit;
+    }
+
+    .sf-muted {
+      color: var(--ink-muted);
+      font-size: clamp(10px, calc(min(0.72vw, 1.28vh) * var(--font-scale)), 13.5px);
+    }
+
+    /* ==========================================================================
+       6. SECTION 01: HERO (29.7% | 7.5% | 59.7% | 3.1%)
+       ========================================================================== */
+    .hero-body {
+      display: grid;
+      grid-template-columns: 29.7% 7.5% 59.7% 3.1%;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .hero-col1 {
+      display: grid;
+      grid-template-rows: 32% 68%;
+      border-right: 1px solid var(--hairline);
+      min-height: 0;
+    }
+
+    .hero-col1-top {
+      border-bottom: 1px solid var(--hairline);
+      position: relative;
+    }
+
+    .hero-col1-top::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 10.4%;
+      width: 1px;
+      background: var(--hairline);
+    }
+
+    .hero-col1-bottom {
+      padding: clamp(14px, 2.2vh, 26px) 1.6vw clamp(10px, 1.6vh, 20px) 10.4%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: clamp(8px, 1.35vh, 15px);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .hero-obj-title {
+      font-weight: 600;
+      font-size: clamp(12.5px, calc(min(0.88vw, 1.55vh) * var(--font-scale)), 16.5px);
+      letter-spacing: 0.02em;
+    }
+
+    .hero-spec-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      line-height: 1.35;
+    }
+
+    .hero-spec-label {
+      color: var(--ink-muted);
+      font-size: clamp(10.5px, calc(min(0.74vw, 1.3vh) * var(--font-scale)), 13.5px);
+      letter-spacing: 0.04em;
+    }
+
+    .hero-spec-val {
+      color: var(--ink);
+      font-size: clamp(11.5px, calc(min(0.82vw, 1.45vh) * var(--font-scale)), 15px);
+    }
+
+    .hero-desc {
+      margin-top: clamp(3px, 0.8vh, 10px);
+      font-size: clamp(11.5px, calc(min(0.82vw, 1.45vh) * var(--font-scale)), 15px);
+      line-height: 1.48;
+      color: var(--ink);
+      max-width: 34ch;
+    }
+
+    .hero-col2 {
+      display: grid;
+      grid-template-rows: 32% 68%;
+      border-right: 1px solid var(--hairline);
+      background: var(--bg-strip);
+      min-height: 0;
+    }
+
+    .hero-col2-bottom {
+      border-top: 2px solid var(--accent);
+      background: var(--bg-strip);
+    }
+
+    .hero-col3 {
+      border-right: 1px solid var(--hairline);
+      min-height: 0;
+      padding-top: clamp(8px, 1.4vh, 16px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-art-wrap {
+      width: 100%;
+      height: calc(100% - clamp(10px, 1.8vh, 20px));
+      overflow: hidden;
+      background: #1A1A18;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .hero-art-wrap img,
+    .hero-art-wrap svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-out);
+    }
+
+    .hero-art-wrap:hover img,
+    .hero-art-wrap:hover svg { transform: scale(1.028); }
+
+    .hero-col4 {
+      display: grid;
+      grid-template-rows: 32% 68%;
+      min-height: 0;
+    }
+
+    .hero-col4-bottom { border-top: 2px solid var(--accent); }
+
+    .hero-footer {
+      display: grid;
+      grid-template-columns: 29.7% 7.5% 37.8% 25%;
+      border-top: 1px solid var(--hairline);
+      height: var(--footer-h);
+      font-size: clamp(11px, calc(min(0.8vw, 1.42vh) * var(--font-scale)), 15px);
+    }
+
+    .hf-col1 {
+      display: flex;
+      align-items: center;
+      padding-left: 10.4%;
+      border-right: 1px solid var(--hairline);
+    }
+
+    .hf-col2, .hf-col3 {
+      background: var(--bg-strip);
+      border-right: 1px solid var(--hairline);
+    }
+
+    .hf-col4 {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      padding-right: 12.4%;
+      line-height: 1.28;
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       7. SECTION 02: WORKS & PROJECTS (UNIFORM 2x2 + VEIL + 5% GRAIN)
+       ========================================================================== */
+    .works-body {
+      display: grid;
+      grid-template-columns: 29.7% 7.5% 59.7% 3.1%;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .works-sidebar {
+      border-right: 1px solid var(--hairline);
+      display: grid;
+      grid-template-rows: 46% 54%;
+      min-height: 0;
+    }
+
+    .works-sb-top {
+      padding: clamp(12px, 2vh, 24px) 1.6vw clamp(10px, 1.4vh, 16px) 10.4%;
+      border-bottom: 2px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(5px, 0.9vh, 10px);
+      overflow: hidden;
+    }
+
+    .works-sb-bottom {
+      padding: clamp(10px, 1.6vh, 20px) 1.6vw clamp(10px, 1.6vh, 18px) 10.4%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: clamp(5px, 0.85vh, 9px);
+    }
+
+    .works-strip {
+      display: grid;
+      grid-template-rows: 46% 54%;
+      border-right: 1px solid var(--hairline);
+      background: var(--bg-panel);
+      min-height: 0;
+    }
+
+    .works-strip-bottom { border-top: 2px solid var(--accent); }
+
+    .works-stage {
+      border-right: 1px solid var(--hairline);
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .works-grid-2x2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      padding: clamp(10px, 1.5vh, 16px) clamp(12px, 1.25vw, 18px) clamp(8px, 1.1vh, 12px);
+      border-right: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .work-card:nth-child(2n) { border-right: none; }
+    .work-card:nth-child(n+3) { border-bottom: none; }
+
+    .work-thumb {
+      flex: 1 1 0;
+      min-height: 0;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      background: #1A1A18;
+    }
+
+    .work-img-color,
+    .work-img-veil {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .work-img-color img,
+    .work-img-color svg,
+    .work-img-veil img,
+    .work-img-veil svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-wipe);
+    }
+
+    .work-img-veil {
+      z-index: 2;
+      filter: grayscale(100%) sepia(16%) contrast(0.92) brightness(1.03);
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 0.65s var(--ease-wipe);
+      will-change: clip-path;
+    }
+
+    .work-img-veil::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(243, 242, 238, 0.2);
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+
+    .work-scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--accent);
+      z-index: 4;
+      opacity: 0;
+      pointer-events: none;
+      transition: bottom 0.65s var(--ease-wipe), opacity 0.22s ease;
+    }
+
+    .work-card:hover .work-img-veil { clip-path: inset(0 0 100% 0); }
+    .work-card:hover .work-scanline { bottom: 100%; opacity: 0.95; }
+    .work-card:hover .work-img-color img,
+    .work-card:hover .work-img-color svg,
+    .work-card:hover .work-img-veil img,
+    .work-card:hover .work-img-veil svg { transform: scale(1.035); }
+
+    /* Special overlay for TG (2027 -> Telegram) */
+    .tg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: rgba(14, 14, 14, 0.84);
+      backdrop-filter: blur(2px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      opacity: 0;
+      transition: opacity 0.35s var(--ease-out);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .work-card--tg:hover .tg-overlay { opacity: 1; }
+
+    .tg-year {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(32px, 3.6vw, 56px);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      color: #F3F2EE;
+    }
+
+    .tg-link-badge {
+      font-family: var(--font-mono);
+      font-size: clamp(10.5px, 0.8vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border: 1px solid rgba(200, 90, 50, 0.7);
+      padding: 4px 10px;
+      background: rgba(14, 14, 14, 0.55);
+    }
+
+    /* Fixed 62px caption bar for strictly uniform 2x2 rectangles */
+    .work-cap {
+      flex: 0 0 62px;
+      height: 62px;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .work-cap-left {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .work-title {
+      font-weight: 600;
+      font-size: clamp(10.5px, calc(min(0.76vw, 1.34vh) * var(--font-scale)), 14px);
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .work-mat {
+      font-size: clamp(9.5px, calc(min(0.68vw, 1.2vh) * var(--font-scale)), 12.5px);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .work-dim {
+      font-size: clamp(9.5px, calc(min(0.68vw, 1.2vh) * var(--font-scale)), 12.5px);
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .archive-wrap {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 14px 20px;
+    }
+
+    .archive-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(11px, calc(min(0.78vw, 1.38vh) * var(--font-scale)), 14.5px);
+    }
+
+    .archive-table th {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1.5px solid var(--ink);
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .archive-table td {
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .archive-table tbody tr {
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .archive-table tbody tr:hover { background-color: var(--bg-panel); }
+
+    .works-footer {
+      display: grid;
+      grid-template-columns: 29.7% 7.5% 62.8%;
+      border-top: 1px solid var(--hairline);
+      height: var(--footer-h);
+      font-size: clamp(11px, calc(min(0.8vw, 1.42vh) * var(--font-scale)), 15px);
+    }
+
+    .wf-col1 {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 10.4%;
+      border-right: 1px solid var(--hairline);
+      line-height: 1.28;
+    }
+
+    .wf-col2 {
+      background: var(--bg-panel);
+      border-right: 1px solid var(--hairline);
+    }
+
+    .wf-col3 {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      padding-right: 5%;
+      line-height: 1.28;
+      text-align: right;
+    }
+
+    .works-pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       8. EDITORIAL SECTIONS (03 STATEMENT + WAY SLIDESHOW, 04 BIOGRAPHY + PORTRAIT)
+       ========================================================================== */
+    .sb-code {
+      font-weight: 600;
+      font-size: clamp(12px, calc(min(0.86vw, 1.5vh) * var(--font-scale)), 16px);
+    }
+
+    .sb-subtitle {
+      font-size: clamp(11px, calc(min(0.78vw, 1.38vh) * var(--font-scale)), 14.5px);
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .sb-desc {
+      margin-top: 4px;
+      font-size: clamp(10.5px, calc(min(0.75vw, 1.32vh) * var(--font-scale)), 14px);
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .sb-list-heading {
+      font-weight: 600;
+      font-size: clamp(11px, calc(min(0.8vw, 1.4vh) * var(--font-scale)), 14.5px);
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .sb-btn {
+      font-size: clamp(10.5px, calc(min(0.76vw, 1.34vh) * var(--font-scale)), 14px);
+      color: var(--ink);
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sb-btn.is-active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .ed-body {
+      display: grid;
+      grid-template-columns: 19.8% 47.2% 29.9% 3.1%;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .ed-sidebar {
+      border-right: 1px solid var(--hairline);
+      display: grid;
+      grid-template-rows: 42% 58%;
+      min-height: 0;
+    }
+
+    .ed-sb-top {
+      padding: clamp(14px, 2.2vh, 26px) 1.3vw clamp(10px, 1.4vh, 18px) 15.6%;
+      border-bottom: 2px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(5px, 0.9vh, 10px);
+      overflow: hidden;
+    }
+
+    .ed-sb-bottom {
+      padding: clamp(12px, 1.8vh, 22px) 1.3vw clamp(12px, 1.8vh, 22px) 15.6%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: clamp(5px, 0.9vh, 10px);
+    }
+
+    .ed-text-col {
+      border-right: 1px solid var(--hairline);
+      padding: clamp(18px, 3vh, 36px) clamp(20px, 3.2vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: clamp(12px, 2vh, 22px);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .ed-lead {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(16px, calc(min(1.4vw, 2.4vh) * var(--font-scale)), 25px);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .ed-para {
+      font-size: clamp(11.5px, calc(min(0.85vw, 1.5vh) * var(--font-scale)), 15.5px);
+      line-height: 1.56;
+      color: var(--ink);
+    }
+
+    .bio-scroll-wrap {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bio-progress-track {
+      width: 100%;
+      height: 2px;
+      background: var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .bio-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.1s linear;
+    }
+
+    .bio-scroll-box {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-right: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) var(--hairline);
+    }
+
+    .bio-scroll-box::-webkit-scrollbar { width: 4px; }
+    .bio-scroll-box::-webkit-scrollbar-track { background: var(--hairline); }
+    .bio-scroll-box::-webkit-scrollbar-thumb { background: var(--accent); }
+
+    .bio-scroll-hint {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+      border-top: 1px solid var(--hairline);
+      font-size: clamp(10px, calc(min(0.72vw, 1.25vh) * var(--font-scale)), 13px);
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .ed-photo-col {
+      border-right: 1px solid var(--hairline);
+      padding: clamp(12px, 2vh, 22px) clamp(12px, 1.4vw, 20px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 0;
+    }
+
+    .ed-photo-frame {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      background: #1A1A18;
+      position: relative;
+    }
+
+    .ed-photo-frame img,
+    .ed-photo-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Creation Archive Slideshow */
+    .way-frame { cursor: pointer; }
+    .way-frame img,
+    .way-frame svg { transition: opacity 0.35s ease, transform 0.6s var(--ease-out); }
+    .way-frame:hover img,
+    .way-frame:hover svg { transform: scale(1.025); }
+
+    .way-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: rgba(243, 242, 238, 0.22);
+      z-index: 7;
+    }
+
+    .way-progress-bar {
+      width: 0%;
+      height: 100%;
+      background: var(--accent);
+    }
+
+    .way-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 2px;
+      font-size: clamp(10px, calc(min(0.72vw, 1.28vh) * var(--font-scale)), 13px);
+    }
+
+    .way-nav-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Protected static portrait in Biography */
+    .portrait-frame {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .portrait-frame img {
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+      object-position: 50% 18%;
+    }
+
+    .portrait-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      background: transparent;
+      cursor: default;
+    }
+
+    .ed-photo-cap {
+      line-height: 1.32;
+      font-size: clamp(10px, calc(min(0.72vw, 1.28vh) * var(--font-scale)), 13px);
+    }
+
+    .ed-photo-cap strong {
+      display: block;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ed-photo-cap span { color: var(--ink-muted); }
+
+    /* ==========================================================================
+       9. TWO-COLUMN RECORD SECTIONS (05 CV, 06 PRESS, 07 CONTACT)
+       ========================================================================== */
+    .rec-body {
+      display: grid;
+      grid-template-columns: 19.8% 80.2%;
+      min-height: 0;
+      height: 100%;
+    }
+
+    .rec-sidebar {
+      border-right: 1px solid var(--hairline);
+      display: grid;
+      grid-template-rows: 22% 78%;
+      min-height: 0;
+    }
+
+    .rec-sb-top {
+      padding: clamp(14px, 2vh, 24px) 1.3vw clamp(10px, 1.2vh, 14px) 15.6%;
+      border-bottom: 2px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rec-sb-bottom {
+      padding: clamp(12px, 1.8vh, 22px) 1.3vw clamp(14px, 2vh, 24px) 15.6%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: clamp(6px, 1vh, 12px);
+    }
+
+    .rec-content {
+      padding: clamp(14px, 2.2vh, 26px) 3.1% clamp(12px, 1.6vh, 20px) 2.6vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(18px, 3vw, 48px);
+      min-height: 0;
+      overflow-y: auto;
+    }
+
+    .rec-col {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 1.9vh, 22px);
+      min-height: 0;
+    }
+
+    .rec-group {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4px, 0.75vh, 9px);
+      transition: opacity 0.25s ease;
+    }
+
+    .rec-group.is-dimmed { opacity: 0.28; }
+
+    .rec-heading {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(12px, calc(min(0.88vw, 1.56vh) * var(--font-scale)), 16.5px);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .rec-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(5px, 0.75vh, 9px);
+    }
+
+    .rec-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 8px;
+      font-size: clamp(10.5px, calc(min(0.76vw, 1.34vh) * var(--font-scale)), 14px);
+      line-height: 1.44;
+      color: var(--ink);
+    }
+
+    .rec-year {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .bracket-link {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      font-size: inherit;
+    }
+
+    .bracket-link:hover { color: var(--accent); }
+
+    .contact-text {
+      font-size: clamp(11px, calc(min(0.8vw, 1.42vh) * var(--font-scale)), 14.5px);
+      line-height: 1.48;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       10. LIGHTBOX MODAL (FULL UNCROPPED IMAGE + HOVER ZOOM + 5% GRAIN) & TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 8000;
+      background: rgba(14, 14, 14, 0.78);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-out);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: min(1140px, 95vw);
+      height: min(760px, 90dvh);
+      background: var(--bg-paper);
+      border: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      overflow: hidden;
+      transform: translateY(16px);
+      transition: transform 0.35s var(--ease-out);
+    }
+
+    .modal-backdrop.is-open .modal-dialog { transform: translateY(0); }
+
+    .modal-media {
+      background: #141412;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-media img,
+    .modal-media svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      transform-origin: 50% 50%;
+      transition: transform 0.25s var(--ease-out);
+      will-change: transform;
+    }
+
+    .modal-zoom-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 7;
+      background: rgba(14, 14, 14, 0.74);
+      color: #F3F2EE;
+      border: 1px solid rgba(243, 242, 238, 0.24);
+      padding: 4px 10px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+    }
+
+    .modal-info {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      border-left: 1px solid var(--hairline);
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 14px;
+    }
+
+    .modal-close {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border: 1px solid var(--hairline);
+      white-space: nowrap;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 21px;
+      line-height: 1.18;
+      margin-top: 4px;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.52;
+    }
+
+    .modal-nav {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--hairline);
+      padding-top: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      z-index: 9500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s var(--ease-out);
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       11. MOBILE & TABLET (<= 1024px) — CLEAN VERTICAL FLOW, ZERO OVERLAP
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      html, body {
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      #cursor-dot-pos,
+      #cursor-ring-pos {
+        display: none !important;
+      }
+
+      .site-header {
+        grid-template-columns: 1fr auto;
+        padding: 0;
+      }
+
+      .hdr-left {
+        border-right: none;
+        padding: 0 12px 0 16px;
+      }
+
+      .hdr-nav,
+      .hdr-sub,
+      .hdr-vol {
+        display: none;
+      }
+
+      .hdr-right {
+        padding: 0 16px 0 8px;
+        gap: 12px;
+        background: var(--bg-paper) !important;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      /* Disable 100dvh locking & transform track on mobile */
+      .viewport {
+        position: static;
+        height: auto;
+        overflow: visible;
+      }
+
+      .slides-track {
+        height: auto;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .slide {
+        height: auto;
+        min-height: auto;
+        padding-top: 0;
+        display: block;
+        overflow: visible;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .slide:first-child {
+        padding-top: var(--header-h);
+      }
+
+      .title-band {
+        padding: 16px 16px 12px;
+      }
+
+      .title-band::before,
+      .title-band::after {
+        display: none;
+      }
+
+      .display-title {
+        white-space: normal;
+        word-break: break-word;
+        font-size: clamp(28px, 8.2vw, 48px) !important;
+        line-height: 0.96;
+      }
+
+      /* Hero mobile stack */
+      .hero-body {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+      }
+
+      .hero-col2,
+      .hero-col4,
+      .hero-col1-top {
+        display: none;
+      }
+
+      .hero-col3 {
+        order: 1;
+        border-right: none;
+        padding: 16px;
+      }
+
+      .hero-art-wrap {
+        height: auto;
+        aspect-ratio: 4 / 3;
+      }
+
+      .hero-col1 {
+        order: 2;
+        display: block;
+        border-right: none;
+      }
+
+      .hero-col1-bottom {
+        padding: 4px 16px 20px;
+        overflow: visible;
+      }
+
+      .hero-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: auto;
+        padding: 12px 16px;
+      }
+
+      .hf-col1 { padding-left: 0; border-right: none; }
+      .hf-col2, .hf-col3 { display: none; }
+      .hf-col4 { padding-right: 0; }
+
+      /* Works mobile stack */
+      .works-body {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+      }
+
+      .works-strip,
+      .works-body > div:last-child {
+        display: none;
+      }
+
+      .works-sidebar {
+        display: block;
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .works-sb-top {
+        padding: 16px;
+        overflow: visible;
+      }
+
+      .works-sb-bottom {
+        padding: 12px 16px 16px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px 14px;
+      }
+
+      .works-stage {
+        border-right: none;
+        height: auto;
+        overflow: visible;
+      }
+
+      .works-grid-2x2 {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        height: auto;
+      }
+
+      .work-card {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+        padding: 16px;
+      }
+
+      .work-card:nth-child(n+3) {
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .work-thumb {
+        flex: none;
+        aspect-ratio: 16 / 10;
+      }
+
+      .works-footer {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        height: auto;
+        padding: 14px 16px;
+      }
+
+      .wf-col1 { padding-left: 0; border-right: none; }
+      .wf-col2 { display: none; }
+      .wf-col3 { padding-right: 0; align-items: flex-start; text-align: left; }
+
+      /* Statement & Biography mobile stack */
+      .ed-body {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+      }
+
+      .ed-body > div:last-child { display: none; }
+
+      .ed-sidebar {
+        display: block;
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .ed-sb-top {
+        padding: 16px;
+        overflow: visible;
+      }
+
+      .ed-sb-bottom {
+        padding: 12px 16px 16px;
+        justify-content: flex-start;
+      }
+
+      .ed-text-col {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+        padding: 20px 16px;
+        overflow: visible;
+      }
+
+      .bio-scroll-wrap {
+        display: block;
+      }
+
+      .bio-scroll-box {
+        max-height: none;
+        overflow-y: visible;
+        padding-right: 0;
+      }
+
+      .bio-progress-track,
+      .bio-scroll-hint {
+        display: none;
+      }
+
+      .ed-photo-col {
+        border-right: none;
+        padding: 16px;
+      }
+
+      .ed-photo-frame {
+        flex: none;
+        aspect-ratio: 4 / 5;
+      }
+
+      /* CV, Press & Contact mobile stack — ZERO OVERLAPPING */
+      .rec-body {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+      }
+
+      .rec-sidebar {
+        display: block;
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .rec-sb-top {
+        padding: 16px;
+      }
+
+      .rec-sb-bottom {
+        padding: 12px 16px 16px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px 14px;
+      }
+
+      .rec-content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        padding: 20px 16px 24px;
+        overflow: visible;
+      }
+
+      .rec-col {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .rec-group {
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .rec-col:last-child .rec-group:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+
+      .rec-item {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+
+      .slide-footer,
+      .slide-footer--contact {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        height: auto;
+        padding: 14px 16px;
+      }
+
+      .sf-left {
+        padding: 0;
+        border-right: none;
+      }
+
+      .sf-center {
+        padding: 4px 0;
+        justify-content: flex-start;
+        white-space: normal;
+      }
+
+      .sf-right {
+        padding: 0;
+        align-items: flex-start;
+        text-align: left;
+      }
+
+      /* Modal mobile */
+      .modal-backdrop { padding: 10px; }
+      .modal-dialog {
+        width: 100%;
+        height: 92dvh;
+        grid-template-columns: 1fr;
+        grid-template-rows: 46% 54%;
+      }
+      .modal-info {
+        border-left: none;
+        border-top: 1px solid var(--hairline);
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. ANTI-ALIASED MONOGRAM SCRAMBLE PRELOADER
+       ======================================================================== -->
+  <div class="preloader" id="preloader" title="Click to skip">
+    <div class="preloader-stage">
+      <canvas class="preloader-canvas" id="preloaderCanvas"></canvas>
+      <div class="preloader-hint">ROMANANDREEVICH // ARCHIVE 2018–2027</div>
+    </div>
+    <div class="preloader-status">
+      <span class="preloader-status-dot" aria-hidden="true"></span>
+      <span id="preloaderStatus">[ 00% ] // DECRYPTING ARCHIVE</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. DECOUPLED TWO-LAYER ARCHITECTURAL CURSOR (DESKTOP > 1024px)
+       ======================================================================== -->
+  <div id="cursor-dot-pos" aria-hidden="true">
+    <div class="cursor-dot-visual" id="cursorDotVisual"></div>
+  </div>
+  <div id="cursor-ring-pos" aria-hidden="true">
+    <div class="cursor-ring-visual" id="cursorRingVisual">
+      <span class="cr-corner cr-tl"></span>
+      <span class="cr-corner cr-tr"></span>
+      <span class="cr-corner cr-bl"></span>
+      <span class="cr-corner cr-br"></span>
+      <span class="cursor-ring-label" id="cursorLabel"></span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       3. FIXED TOP HEADER & MOBILE MENU DRAWER
+       ======================================================================== -->
+  <header class="site-header is-hero-tint" id="siteHeader">
+    <div class="hdr-left">
+      <button class="hdr-brand" data-go="0">ROMANANDREEVICH</button>
+      <span class="hdr-sub" data-i18n="headerSub">SELECTED WORKS / ARCHIVE 2018–2027</span>
+    </div>
+
+    <nav class="hdr-nav" aria-label="Primary navigation">
+      <button class="hdr-nav-btn" data-go="1" data-i18n="navWorks">Selected Works</button>
+      <button class="hdr-nav-btn" data-go="2" data-i18n="navStatement">Statement</button>
+      <button class="hdr-nav-btn" data-go="3" data-i18n="navBio">Biography</button>
+      <button class="hdr-nav-btn" data-go="4" data-i18n="navExhibitions">Exhibitions</button>
+      <button class="hdr-nav-btn" data-go="6" data-i18n="navContacts">Contacts</button>
+    </nav>
+
+    <div class="hdr-right">
+      <span class="hdr-vol" id="hdrVol">[ VOL. 01 / 07 ]</span>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button class="lang-btn is-active" data-lang="en">EN</button>
+        <span style="color:var(--ink-muted)">/</span>
+        <button class="lang-btn" data-lang="ru">RU</button>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false">[ MENU ]</button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <button class="mobile-drawer-btn" data-go="0"><span data-i18n="mobHome">Home</span><span>01</span></button>
+    <button class="mobile-drawer-btn" data-go="1"><span data-i18n="navWorks">Selected Works</span><span>02</span></button>
+    <button class="mobile-drawer-btn" data-go="2"><span data-i18n="navStatement">Statement</span><span>03</span></button>
+    <button class="mobile-drawer-btn" data-go="3"><span data-i18n="navBio">Biography</span><span>04</span></button>
+    <button class="mobile-drawer-btn" data-go="4"><span data-i18n="navExhibitions">Exhibitions</span><span>05</span></button>
+    <button class="mobile-drawer-btn" data-go="5"><span data-i18n="mobPress">Press</span><span>06</span></button>
+    <button class="mobile-drawer-btn" data-go="6"><span data-i18n="navContacts">Contacts</span><span>07</span></button>
+  </nav>
+
+  <!-- ========================================================================
+       4. MAIN VIEWPORT (7 ARCHITECTURAL SECTIONS)
+       ======================================================================== -->
+  <main class="viewport" id="viewport">
+    <div class="slides-track" id="slidesTrack">
+
+      <!-- ==================== SECTION 01: HERO (SHOV) ==================== -->
+      <section class="slide" id="sec-0" data-slide="0" aria-label="Hero">
+        <div class="title-band">
+          <h1 class="display-title" data-title-en="ROMANANDREEVICH" data-title-ru="ROMANANDREEVICH">ROMANANDREEVICH</h1>
+        </div>
+
+        <div class="hero-body">
+          <div class="hero-col1">
+            <div class="hero-col1-top"></div>
+            <div class="hero-col1-bottom">
+              <div class="hero-obj-title" id="heroObjTitle">OBJECT NO. 001 // SHOV</div>
+
+              <div class="hero-spec-group">
+                <span class="hero-spec-label" data-i18n="lblMaterial">MATERIAL:</span>
+                <span class="hero-spec-val" id="heroMaterial">MIXED MEDIA</span>
+              </div>
+
+              <div class="hero-spec-group">
+                <span class="hero-spec-label" data-i18n="lblDimensions">DIMENSIONS:</span>
+                <span class="hero-spec-val" id="heroDimensions">10 × 80 × 65 CM</span>
+              </div>
+
+              <div class="hero-spec-group">
+                <span class="hero-spec-label" data-i18n="lblExhibition">EXHIBITION:</span>
+                <span class="hero-spec-val" id="heroExhibition">TRETYAKOV GALLERY (2023) / PRIVATE COLLECTION</span>
+              </div>
+
+              <p class="hero-desc" id="heroDesc"></p>
+            </div>
+          </div>
+
+          <div class="hero-col2">
+            <div class="hero-col2-top"></div>
+            <div class="hero-col2-bottom"></div>
+          </div>
+
+          <div class="hero-col3">
+            <div class="hero-art-wrap photo-grain" id="heroArtTrigger" data-cursor="view" title="View Artwork Details"></div>
+          </div>
+
+          <div class="hero-col4">
+            <div class="hero-col4-top"></div>
+            <div class="hero-col4-bottom"></div>
+          </div>
+        </div>
+
+        <footer class="hero-footer">
+          <div class="hf-col1">
+            <button class="sf-action" data-go="1" data-i18n="exploreWorks">EXPLORE WORKS ↓</button>
+          </div>
+          <div class="hf-col2"></div>
+          <div class="hf-col3"></div>
+          <div class="hf-col4">
+            <button class="sf-action" id="heroDetailsBtn" data-i18n="viewDetails">VIEW DETAILS [→]</button>
+            <span class="sf-muted" data-i18n="scrollToNav">SCROLL TO NAVIGATE</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SECTION 02: WORKS & PROJECTS ==================== -->
+      <section class="slide" id="sec-1" data-slide="1" aria-label="Works and Projects">
+        <div class="title-band">
+          <h2 class="display-title" data-title-en="WORKS &amp; PROJECTS" data-title-ru="РАБОТЫ И ПРОЕКТЫ">WORKS &amp; PROJECTS</h2>
+        </div>
+
+        <div class="works-body">
+          <aside class="works-sidebar">
+            <div class="works-sb-top">
+              <div class="sb-code">02 // <span data-i18n="worksCode">WORKS &amp; PROJECTS</span></div>
+              <div class="sb-subtitle" data-i18n="worksSub">SELECTED WORKS &amp; SERIES (2018–2027)</div>
+              <p class="sb-desc" id="worksSeriesDesc"></p>
+            </div>
+            <div class="works-sb-bottom">
+              <button class="sb-btn is-active" data-filter="all" id="fltAllBtn">ALL [ 17 ]</button>
+              <button class="sb-btn" data-filter="commissions"><span data-i18n="fltCommissions">CUSTOM COMMISSIONS</span> [ 3 ]</button>
+              <button class="sb-btn" data-filter="blockchain"><span data-i18n="fltBlockchain">TEXTURE OF THE BLOCKCHAIN</span> [ 6 ]</button>
+              <button class="sb-btn" data-filter="human"><span data-i18n="fltHuman">HUMAN &amp; FORM</span> [ 3 ]</button>
+              <button class="sb-btn" data-filter="fanart"><span data-i18n="fltFanart">FAN ART</span> [ 2 ]</button>
+              <button class="sb-btn" data-filter="web3art"><span data-i18n="fltWeb3">2D &amp; WEB3</span> [ 3 ]</button>
+              <button class="sb-btn" id="archiveToggleBtn" style="margin-top:4px;" data-i18n="archiveView">ARCHIVE VIEW ↓</button>
+            </div>
+          </aside>
+
+          <div class="works-strip">
+            <div class="works-strip-top"></div>
+            <div class="works-strip-bottom"></div>
+          </div>
+
+          <div class="works-stage" id="worksStage"></div>
+
+          <div></div>
+        </div>
+
+        <footer class="works-footer">
+          <div class="wf-col1">
+            <button class="sf-action" id="worksNextPageBtn" data-i18n="exploreWorks">EXPLORE WORKS ↓</button>
+            <span class="sf-muted" data-i18n="filterByYear">PERIOD: 2018–2027</span>
+          </div>
+          <div class="wf-col2"></div>
+          <div class="wf-col3">
+            <div class="works-pager">
+              <button id="worksPrevBtn">[ ← PREV ]</button>
+              <span id="worksPagingText">SHOWING 01–04 OF 17 SELECTED</span>
+              <button id="worksNextBtn">[ NEXT → ]</button>
+            </div>
+            <span class="sf-muted" data-i18n="scrollExplore">SCROLL TO EXPLORE MORE</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SECTION 03: ARTIST STATEMENT ==================== -->
+      <section class="slide" id="sec-2" data-slide="2" aria-label="Artist Statement">
+        <div class="title-band">
+          <h2 class="display-title" data-title-en="ARTIST STATEMENT" data-title-ru="ХУДОЖ. ВЫСКАЗЫВАНИЕ">ARTIST STATEMENT</h2>
+        </div>
+
+        <div class="ed-body">
+          <aside class="ed-sidebar">
+            <div class="ed-sb-top">
+              <div class="sb-code">03 // <span data-i18n="stCode">ARTIST STATEMENT</span></div>
+              <div class="sb-subtitle" data-i18n="stSub">PRACTICE &amp; PHILOSOPHY</div>
+              <p class="sb-desc" data-i18n="stSideDesc"></p>
+            </div>
+            <div class="ed-sb-bottom">
+              <div class="sb-list-heading" data-i18n="stFocus">[ FOCUS AREAS ]</div>
+              <span class="sb-btn" data-i18n="stF1">MATERIAL TENSION</span>
+              <span class="sb-btn" data-i18n="stF2">FULL-CYCLE FABRICATION</span>
+              <span class="sb-btn" data-i18n="stF3">PHYSICAL VS DIGITAL</span>
+              <span class="sb-btn" data-i18n="stF4">SCULPTURAL PLASTICITY</span>
+              <span class="sb-btn" data-i18n="stF5">PROCESS-DRIVEN METHOD</span>
+            </div>
+          </aside>
+
+          <div class="ed-text-col">
+            <p class="ed-lead" data-i18n="stLead"></p>
+            <p class="ed-para" data-i18n="stP1"></p>
+            <p class="ed-para" data-i18n="stP2"></p>
+          </div>
+
+          <div class="ed-photo-col">
+            <div class="ed-photo-frame way-frame photo-grain" id="waySlideshowFrame" data-cursor="view">
+              <div id="wayMediaSlot" style="width:100%;height:100%;"></div>
+              <div class="way-progress-track"><div class="way-progress-bar" id="wayProgressBar"></div></div>
+            </div>
+            <div class="way-controls">
+              <div class="ed-photo-cap">
+                <strong data-i18n="wayCapTitle">CREATION ARCHIVE</strong>
+              </div>
+              <div class="way-nav-group">
+                <button id="wayPrevBtn" aria-label="Previous photo">[ ← ]</button>
+                <span id="wayCounter">[ 01 / 07 ]</span>
+                <button id="wayNextBtn" aria-label="Next photo">[ → ]</button>
+              </div>
+            </div>
+          </div>
+
+          <div></div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="sf-left">
+            <button class="sf-action" data-go="3" data-i18n="readBio">READ BIOGRAPHY ↓</button>
+            <span class="sf-muted" data-i18n="archiveViewPlain">ARCHIVE VIEW</span>
+          </div>
+          <div class="sf-right">
+            <button class="sf-action" data-go="3" data-i18n="sec03Status">SECTION 03 OF 07 [→]</button>
+            <span class="sf-muted" data-i18n="scrollContinue">SCROLL TO CONTINUE</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SECTION 04: BIOGRAPHY ==================== -->
+      <section class="slide" id="sec-3" data-slide="3" aria-label="Biography">
+        <div class="title-band">
+          <h2 class="display-title" data-title-en="BIOGRAPHY" data-title-ru="БИОГРАФИЯ">BIOGRAPHY</h2>
+        </div>
+
+        <div class="ed-body">
+          <aside class="ed-sidebar">
+            <div class="ed-sb-top">
+              <div class="sb-code">04 // <span data-i18n="bioCode">BIOGRAPHY</span></div>
+              <div class="sb-subtitle" data-i18n="bioSub">BACKGROUND &amp; PRACTICE</div>
+              <p class="sb-desc" data-i18n="bioSideDesc"></p>
+            </div>
+            <div class="ed-sb-bottom">
+              <div class="sb-list-heading" data-i18n="bioKey">[ KEY ACHIEVEMENTS ]</div>
+              <button class="sb-btn" data-go="4" data-i18n="cvEdu">EDUCATION</button>
+              <button class="sb-btn" data-go="4" data-i18n="cvExhib">EXHIBITIONS &amp; FESTIVALS</button>
+              <button class="sb-btn" data-go="4" data-i18n="cvRecog">COMMISSIONS &amp; RECOGNITION</button>
+              <button class="sb-btn" data-go="4" data-i18n="cvCollections">COLLECTIONS &amp; PRACTICE</button>
+              <button class="sb-btn" data-go="5" data-i18n="bioBiblio">PRESS &amp; MEDIA</button>
+            </div>
+          </aside>
+
+          <div class="ed-text-col">
+            <div class="bio-scroll-wrap">
+              <div class="bio-progress-track">
+                <div class="bio-progress-bar" id="bioProgressBar"></div>
+              </div>
+              <div class="bio-scroll-box" id="bioScrollBox"></div>
+              <div class="bio-scroll-hint">
+                <span data-i18n="bioScrollLabel">SCROLL INSIDE BIOGRAPHY TEXT</span>
+                <button class="sf-action" id="bioScrollDownBtn" data-i18n="bioScrollBtn">[ ↓ SCROLL TEXT ]</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ed-photo-col">
+            <div class="ed-photo-frame portrait-frame photo-grain" id="bioPortraitFrame">
+              <div id="bioPortraitSlot" style="width:100%;height:100%;"></div>
+              <div class="portrait-shield" aria-hidden="true"></div>
+            </div>
+            <div class="ed-photo-cap">
+              <strong data-i18n="bioCapTitle">ROMAN ANDREEVICH // ARTIST PORTRAIT</strong>
+            </div>
+          </div>
+
+          <div></div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="sf-left">
+            <button class="sf-action" data-go="4" data-i18n="viewExhibitions">EXHIBITIONS &amp; CV ↓</button>
+            <span class="sf-muted" data-i18n="artistDossier">ARTIST DOSSIER</span>
+          </div>
+          <div class="sf-right">
+            <button class="sf-action" data-go="4" data-i18n="sec04Status">SECTION 04 OF 07 [→]</button>
+            <span class="sf-muted" data-i18n="scrollContinue">SCROLL TO CONTINUE</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SECTION 05: CV / EXHIBITIONS ==================== -->
+      <section class="slide" id="sec-4" data-slide="4" aria-label="CV and Exhibitions">
+        <div class="title-band">
+          <h2 class="display-title" data-title-en="CV &amp; EXHIBITIONS" data-title-ru="ВЫСТАВКИ И CV">CV &amp; EXHIBITIONS</h2>
+        </div>
+
+        <div class="rec-body">
+          <aside class="rec-sidebar">
+            <div class="rec-sb-top">
+              <div class="sb-code">05 // CV</div>
+              <div class="sb-subtitle" data-i18n="cvSub">EXHIBITION RECORD</div>
+            </div>
+            <div class="rec-sb-bottom">
+              <button class="sb-btn is-active" data-cv-focus="all" data-i18n="cvAll">[ ALL RECORDS ]</button>
+              <button class="sb-btn" data-cv-focus="education" data-i18n="cvEdu">EDUCATION</button>
+              <button class="sb-btn" data-cv-focus="exhibitions" data-i18n="cvExhib">EXHIBITIONS &amp; FESTIVALS</button>
+              <button class="sb-btn" data-cv-focus="recognition" data-i18n="cvRecog">COMMISSIONS &amp; RECOGNITION</button>
+              <button class="sb-btn" data-cv-focus="collections" data-i18n="cvCollections">COLLECTIONS &amp; PRACTICE</button>
+            </div>
+          </aside>
+
+          <div class="rec-content" id="cvContent"></div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="sf-left">
+            <button class="sf-action" data-go="5" data-i18n="viewPress">PRESS &amp; PUBLICATIONS ↓</button>
+            <span class="sf-muted" data-i18n="mediaDossier">MEDIA DOSSIER</span>
+          </div>
+          <div class="sf-right">
+            <button class="sf-action" data-go="5" data-i18n="sec05Status">SECTION 05 OF 07 [→]</button>
+            <span class="sf-muted" data-i18n="scrollContinue">SCROLL TO CONTINUE</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SECTION 06: PRESS ==================== -->
+      <section class="slide" id="sec-5" data-slide="5" aria-label="Press">
+        <div class="title-band">
+          <h2 class="display-title" data-title-en="PRESS" data-title-ru="СМИ И ПРЕССА">PRESS</h2>
+        </div>
+
+        <div class="rec-body">
+          <aside class="rec-sidebar">
+            <div class="rec-sb-top">
+              <div class="sb-code">06 // PRESS</div>
+              <div class="sb-subtitle" data-i18n="pressSub">PRESS &amp; PUBLICATIONS</div>
+            </div>
+            <div class="rec-sb-bottom">
+              <button class="sb-btn is-active" data-press-focus="all" data-i18n="pressSelected">[ SELECTED PRESS ]</button>
+              <button class="sb-btn" data-press-focus="articles" data-i18n="pressArticles">FEATURES &amp; MENTIONS</button>
+              <button class="sb-btn" data-press-focus="spotlights" data-i18n="pressSpotlights">TEAM SPOTLIGHTS</button>
+              <button class="sb-btn" data-press-focus="archives" data-i18n="pressArchives">EXHIBITION ARCHIVES</button>
+            </div>
+          </aside>
+
+          <div class="rec-content" id="pressContent"></div>
+        </div>
+
+        <footer class="slide-footer">
+          <div class="sf-left">
+            <button class="sf-action" data-go="6" data-i18n="viewContacts">CONTACT &amp; INQUIRIES ↓</button>
+            <span class="sf-muted" data-i18n="directChannels">DIRECT CHANNELS</span>
+          </div>
+          <div class="sf-right">
+            <button class="sf-action" data-go="6" data-i18n="sec06Status">SECTION 06 OF 07 [→]</button>
+            <span class="sf-muted" data-i18n="scrollContinue">SCROLL TO CONTINUE</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- ==================== SECTION 07: CONTACT ==================== -->
+      <section class="slide" id="sec-6" data-slide="6" aria-label="Contact">
+        <div class="title-band">
+          <h2 class="display-title" data-title-en="CONTACT" data-title-ru="КОНТАКТЫ">CONTACT</h2>
+        </div>
+
+        <div class="rec-body">
+          <aside class="rec-sidebar">
+            <div class="rec-sb-top">
+              <div class="sb-code">07 // CONTACT</div>
+              <div class="sb-subtitle" data-i18n="contactSub">CONTACT &amp; INQUIRIES</div>
+            </div>
+            <div class="rec-sb-bottom">
+              <div class="sb-list-heading" data-i18n="getInTouch">[ GET IN TOUCH ]</div>
+              <button class="sb-btn" id="sideEmailBtn" data-cursor="copy" data-i18n="sideEmail">EMAIL DIRECT</button>
+              <a class="sb-btn" id="sideTgDirect" target="_blank" rel="noopener">TELEGRAM DIRECT</a>
+              <a class="sb-btn" id="sideTgChannel" target="_blank" rel="noopener">TELEGRAM CHANNEL</a>
+              <a class="sb-btn" id="sideVkLink" target="_blank" rel="noopener">VK</a>
+              <a class="sb-btn" id="sideIgLink" target="_blank" rel="noopener">INSTAGRAM</a>
+            </div>
+          </aside>
+
+          <div class="rec-content">
+            <div class="rec-col">
+              <div class="rec-group">
+                <h3 class="rec-heading" data-i18n="contactGen">GENERAL &amp; WORK INQUIRIES</h3>
+                <p class="contact-text" data-i18n="contactGenDesc"></p>
+              </div>
+
+              <div class="rec-group">
+                <h3 class="rec-heading" data-i18n="contactEmail">PRIMARY EMAIL</h3>
+                <p class="contact-text">
+                  <button class="bracket-link" id="emailCopyDisplay" data-cursor="copy"></button><br />
+                  <span style="color:var(--ink-muted)" data-i18n="contactEmailSub"></span>
+                </p>
+                <div>
+                  <a class="bracket-link" id="emailMailtoLink" data-i18n="writeEmail">[ Write Email → ]</a>
+                </div>
+              </div>
+
+              <div class="rec-group">
+                <h3 class="rec-heading" data-i18n="contactTgDirect">TELEGRAM DIRECT</h3>
+                <p class="contact-text">
+                  @RomanAndreevi44<br />
+                  <span style="color:var(--ink-muted)" data-i18n="contactTgSub"></span>
+                </p>
+                <div>
+                  <a class="bracket-link" id="contactTgDirect" target="_blank" rel="noopener" data-i18n="msgTg">[ Message on Telegram → ]</a>
+                </div>
+              </div>
+
+              <div class="rec-group">
+                <h3 class="rec-heading" data-i18n="contactLocHead">LOCATION</h3>
+                <p class="contact-text">
+                  <strong data-i18n="contactLocVal">Worldwide</strong><br />
+                  <span style="color:var(--ink-muted)" data-i18n="contactLocSub"></span>
+                </p>
+              </div>
+            </div>
+
+            <div class="rec-col">
+              <div class="rec-group">
+                <h3 class="rec-heading" data-i18n="contactSocial">SOCIAL NETWORKS &amp; CHANNELS</h3>
+              </div>
+
+              <div class="rec-group">
+                <h3 class="rec-heading" data-i18n="contactTgChHead">TELEGRAM CHANNEL</h3>
+                <p class="contact-text">
+                  t.me/ArtRomanAndreevich<br />
+                  <span style="color:var(--ink-muted)" data-i18n="contactChSub"></span>
+                </p>
+                <div>
+                  <a class="bracket-link" id="contactTgChannel" target="_blank" rel="noopener" data-i18n="openChannel">[ Open Channel → ]</a>
+                </div>
+              </div>
+
+              <div class="rec-group">
+                <h3 class="rec-heading">VK</h3>
+                <p class="contact-text">
+                  vk.ru/romanandreevi44<br />
+                  <span style="color:var(--ink-muted)" data-i18n="contactVkSub"></span>
+                </p>
+                <div>
+                  <a class="bracket-link" id="contactVkLink" target="_blank" rel="noopener" data-i18n="openVk">[ Open VK → ]</a>
+                </div>
+              </div>
+
+              <div class="rec-group">
+                <h3 class="rec-heading">INSTAGRAM</h3>
+                <p class="contact-text">
+                  @romanandreevich_eth<br />
+                  <span style="color:var(--ink-muted)" data-i18n="contactIgSub"></span>
+                </p>
+                <div>
+                  <a class="bracket-link" id="contactIgLink" target="_blank" rel="noopener" data-i18n="viewIg">[ View Instagram → ]</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer slide-footer--contact">
+          <div class="sf-left">
+            <button class="sf-action" data-go="0" data-i18n="backToTop">BACK TO TOP ↑</button>
+          </div>
+
+          <div class="sf-center">
+            <span class="sf-credit-dot" aria-hidden="true"></span>
+            <span data-i18n="siteCredit">SITE DESIGN &amp; DEVELOPMENT BY ROMANANDREEVICH</span>
+          </div>
+
+          <div class="sf-right">
+            <span class="sf-action" data-i18n="sec07Status">SECTION 07 OF 07</span>
+          </div>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       5. LIGHTBOX MODAL (FULL UNCROPPED IMAGE + HOVER ZOOM + 5% GRAIN) & TOAST
+       ======================================================================== -->
+  <div class="modal-backdrop" id="workModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-media photo-grain" id="modalMedia" data-cursor="zoom">
+        <div id="modalMediaInner" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
+        <div class="modal-zoom-badge" id="modalZoomBadge">HOVER TO ZOOM 2.25× · CLICK 3.2×</div>
+      </div>
+      <div class="modal-info">
+        <div>
+          <div class="modal-top">
+            <div>
+              <div class="sb-code" id="modalCode">OBJ. 001</div>
+              <h3 class="modal-title" id="modalTitle">SHOV</h3>
+            </div>
+            <button class="modal-close" id="modalCloseBtn">[ ESC × ]</button>
+          </div>
+          <div class="modal-meta" style="margin-top:16px;">
+            <div><strong style="color:var(--ink-muted)" id="modalLblYear">YEAR:</strong> <span id="modalYear"></span></div>
+            <div><strong style="color:var(--ink-muted)" id="modalLblMat">TECHNIQUE:</strong> <span id="modalMaterial"></span></div>
+            <div><strong style="color:var(--ink-muted)" id="modalLblDim">FORMAT:</strong> <span id="modalDimensions"></span></div>
+            <div><strong style="color:var(--ink-muted)" id="modalLblStatus">STATUS / CLIENT:</strong> <span id="modalStatus"></span></div>
+            <p id="modalDesc" style="margin-top:8px;"></p>
+          </div>
+        </div>
+        <div class="modal-nav">
+          <button id="modalPrevBtn">[ ← PREV ]</button>
+          <button id="modalNextBtn">[ NEXT → ]</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. URL ASSEMBLY HELPER & SOCIAL LINKS
+       ========================================================================== */
+    function mkUrl(hostParts, path) {
+      return 'https://' + hostParts.join('.') + '/' + path;
+    }
+
+    const EMAIL_ADDR = 'romanandreevich.eth' + '@' + 'gmail.com';
+    const LINKS = {
+      mailto: 'mailto:' + EMAIL_ADDR,
+      tgDirect: mkUrl(['t', 'me'], 'RomanAndreevi44'),
+      tgChannel: mkUrl(['t', 'me'], 'ArtRomanAndreevich'),
+      vkProfile: mkUrl(['vk', 'ru'], 'romanandreevi44'),
+      vkMundfish: mkUrl(['vk', 'ru'], 'wall-141632613_157402'),
+      instagram: mkUrl(['instagram', 'com'], 'romanandreevich_eth')
+    };
+
+    /* ==========================================================================
+       2. SMART LOCAL IMAGE LOADER (images/ + SVG FALLBACKS)
+       ========================================================================== */
+    const IMAGE_EXTS = ['.webp', '.jpg', '.jpeg', '.png'];
+
+    function mountSmartImage(container, fileBases, svgVariant, altText, objectPos) {
+      if (!container) return;
+      const pos = objectPos || '50% 50%';
+      const candidates = [];
+      (fileBases || []).forEach(base => {
+        IMAGE_EXTS.forEach(ext => candidates.push('images/' + base + ext));
+      });
+
+      let idx = 0;
+      function tryNext() {
+        if (idx >= candidates.length) {
+          container.innerHTML = buildArtworkSVG(svgVariant);
+          return;
+        }
+        const img = new Image();
+        img.alt = altText || '';
+        img.style.objectPosition = pos;
+        img.draggable = false;
+        img.onload = () => {
+          container.innerHTML = '';
+          container.appendChild(img);
+        };
+        img.onerror = () => {
+          idx += 1;
+          tryNext();
+        };
+        img.src = candidates[idx];
+      }
+      tryNext();
+    }
+
+    function buildArtworkSVG(variant) {
+      const svgs = {
+        1: `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="960" height="600" fill="#18191B"/>
+          <circle cx="480" cy="300" r="220" fill="none" stroke="#C85A32" stroke-width="28" stroke-dasharray="280 90"/>
+          <circle cx="480" cy="300" r="155" fill="none" stroke="#E8A23C" stroke-width="14" stroke-dasharray="190 70"/>
+          <polygon points="420,210 540,250 510,410 390,370" fill="#3A4047" stroke="#E8A23C" stroke-width="2"/>
+          <circle cx="495" cy="275" r="22" fill="#F3F2EE" opacity="0.85"/>
+        </svg>`,
+        2: `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="960" height="600" fill="#1E1D1B"/>
+          <polygon points="240,510 320,110 410,110 350,510" fill="#D98B26"/>
+          <polygon points="430,510 510,110 600,110 540,510" fill="#E8A938"/>
+          <polygon points="620,510 700,110 770,110 710,510" fill="#B56D1B"/>
+          <polygon points="500,260 555,295 515,355" fill="#F3F2EE"/>
+        </svg>`,
+        3: `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="960" height="600" fill="#E5EAEE"/>
+          <rect y="430" width="960" height="170" fill="#C9D6DF"/>
+          <rect x="330" y="210" width="290" height="230" rx="18" fill="#2A7FB8" opacity="0.82"/>
+          <circle cx="400" cy="430" r="68" fill="#184C70"/>
+          <circle cx="570" cy="445" r="52" fill="#184C70"/>
+          <circle cx="475" cy="315" r="36" fill="none" stroke="#F3F2EE" stroke-width="8" stroke-dasharray="14 10"/>
+        </svg>`,
+        4: `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="960" height="600" fill="#1D2228"/>
+          <polygon points="220,560 440,340 690,560" fill="#3B3E42"/>
+          <path d="M380,340 Q480,220 620,120" fill="none" stroke="#F3F2EE" stroke-width="6"/>
+          <path d="M430,360 Q540,250 700,160" fill="none" stroke="#C85A32" stroke-width="5"/>
+          <path d="M470,380 Q590,290 760,220" fill="none" stroke="#D4D2CB" stroke-width="4"/>
+        </svg>`,
+        5: `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="960" height="600" fill="#191919"/>
+          <rect x="260" y="470" width="440" height="54" fill="#8C5A32"/>
+          <polygon points="340,470 430,130 560,210 620,470" fill="#2C2E30" stroke="#C85A32" stroke-width="3"/>
+          <polygon points="430,130 510,280 390,310" fill="#464A4F"/>
+        </svg>`,
+        6: `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="960" height="600" fill="#202426"/>
+          <ellipse cx="480" cy="180" rx="190" ry="38" fill="#C85A32"/>
+          <circle cx="480" cy="270" r="105" fill="#2F7D75"/>
+          <circle cx="445" cy="255" r="24" fill="#F3F2EE"/>
+          <circle cx="515" cy="255" r="24" fill="#F3F2EE"/>
+          <rect x="330" y="460" width="300" height="60" fill="#3B2B22"/>
+        </svg>`,
+        7: `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="960" height="600" fill="#171918"/>
+          <polygon points="350,480 410,160 550,160 610,480" fill="#343836"/>
+          <path d="M405,260 Q480,320 555,260 L540,420 Q480,370 420,420 Z" fill="#52D14B" opacity="0.88"/>
+          <rect x="320" y="480" width="320" height="50" fill="#0B0B0B"/>
+        </svg>`,
+        8: `<svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="960" height="600" fill="#1B1B1D"/>
+          <polygon points="390,500 430,140 530,140 570,500" fill="#2F3238"/>
+          <line x1="250" y1="360" x2="730" y2="210" stroke="#D93829" stroke-width="10"/>
+          <circle cx="480" cy="185" r="46" fill="#555A63"/>
+        </svg>`,
+        workshop: `<svg viewBox="0 0 700 820" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="700" height="820" fill="#232220"/>
+          <rect x="45" y="40" width="260" height="330" fill="#33322E" stroke="#6E6C66" stroke-width="2"/>
+          <rect y="560" width="700" height="260" fill="#3A3631"/>
+          <polygon points="170,360 360,290 490,440 420,640 200,630" fill="#3B7A75" stroke="#111" stroke-width="2"/>
+          <polygon points="325,650 385,650 470,305 415,305" fill="#C85A32"/>
+        </svg>`,
+        portrait: `<svg viewBox="0 0 700 820" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <rect width="700" height="820" fill="#D8D4CB"/>
+          <rect x="36" y="30" width="240" height="320" fill="#ECEAE4" stroke="#A6A39B" stroke-width="2"/>
+          <rect y="580" width="700" height="240" fill="#BBA995"/>
+          <circle cx="350" cy="275" r="56" fill="#C8A286"/>
+          <path d="M235,700 C235,455 268,365 350,365 C432,365 465,455 465,700 Z" fill="#232B30"/>
+        </svg>`
+      };
+      return svgs[variant] || svgs[1];
+    }
+
+    /* ==========================================================================
+       3. ALL 17 WORKS DATA (CUSTOM previewPos FRAMING)
+       ========================================================================== */
+    const WORKS_DATA = [
+      {
+        id: 'obj-001', code: 'OBJ. 001', year: 2023, category: 'human',
+        fileBases: ['Shov', 'SHOV', 'Шов'], svg: 1, previewPos: '50% 50%',
+        en: {
+          title: 'SHOV',
+          material: 'Mixed media',
+          tag: '10 × 80 × 65 CM',
+          status: 'Exhibited at State Tretyakov Gallery, private collection',
+          desc: 'Dedicated to welders and the demanding labor that underpins our modern world of metal. The swirling composition and warm, incandescent glow of the material convey the energy of sparks, heat, and physical tension, transforming an industrial subject into a poetic sculptural image.'
+        },
+        ru: {
+          title: 'SHOV',
+          material: 'Смешанная техника',
+          tag: '10 × 80 × 65 СМ',
+          status: 'Выставлялась в Третьяковской галерее, частная коллекция',
+          desc: 'Произведение посвящено сварщикам и их тяжелому труду, на котором держится современный мир металла. Вихреобразная композиция и теплое, словно раскаленное свечение материала передают энергию искр, жар и напряжение работы, превращая индустриальный сюжет в поэтичный образ.'
+        }
+      },
+      {
+        id: 'obj-002', code: 'OBJ. 002', year: 2024, category: 'commissions',
+        fileBases: ['AGROSALON', 'Agrosalon', 'Агросалон', 'agrosalon'], svg: 2, previewPos: '50% 50%',
+        en: {
+          title: 'AGROSALON Exhibition Awards',
+          material: 'Hand-sculpting (master model), casting, sheet metal, hand assembly & finishing',
+          tag: 'SERIES OF 25 AWARDS',
+          status: 'Client: Rostselmash / AGROSALON',
+          desc: 'Collaboration with Rostselmash and the AGROSALON international exhibition—design and production of a series of 25 exhibition awards (gold and silver). A full-cycle workflow was executed: from concept development and prototyping to designing metal inserts and preparing production drawings for sheet metal fabrication, followed by casting, component integration, and final finishing.'
+        },
+        ru: {
+          title: 'Выставочные награды для «Агросалон»',
+          material: 'Ручная лепка (мастер-модель), литье, листовой металл, ручная сборка и обработка',
+          tag: 'СЕРИЯ ИЗ 25 НАГРАД',
+          status: 'Заказчик: Ростсельмаш / «Агросалон»',
+          desc: 'Сотрудничество с компанией «Ростсельмаш» и международной выставкой «Агросалон» — разработка и изготовление серии из 25 выставочных наград (золотые и серебряные). Выполнен полный цикл работы над художественным объектом: от поиска концепции и создания прототипа до проектирования металлических вставок и подготовки производственных чертежей для резки листового металла, с последующей интеграцией деталей, литьем и финишной обработкой.'
+        }
+      },
+      {
+        id: 'obj-003', code: 'OBJ. 003', year: 2026, category: 'commissions',
+        fileBases: ['Tractor', 'Трактор', 'tractor', 'Карандашница'], svg: 3, previewPos: '50% 90%',
+        en: {
+          title: '"Tractor" Pen Holder',
+          material: 'Hand-sculpting (master model), molding, epoxy resin casting',
+          tag: 'CORPORATE SOUVENIR',
+          status: 'Client: Rostselmash',
+          desc: 'A custom corporate souvenir for Rostselmash. The project went through every stage of sculptural development: from rough and color sketches, clay maquettes, and a full-scale clay master model to the final casting in translucent blue epoxy resin with decorative mechanical gears embedded inside.'
+        },
+        ru: {
+          title: 'Карандашница «Трактор»',
+          material: 'Ручная лепка (мастер-модель), формовка, литье из эпоксидной смолы',
+          tag: 'КОРПОРАТИВНЫЙ СУВЕНИР',
+          status: 'Заказчик: Ростсельмаш',
+          desc: 'Авторский корпоративный сувенир для компании «Ростсельмаш». Проект прошел все классические и современные этапы создания скульптурного объекта: от черновых и цветовых эскизов через серию пластилиновых форэскизов и полноразмерную мастер-модель до финальной отливки из полупрозрачной голубой эпоксидной смолы с интегрированными внутрь декоративными шестеренками.'
+        }
+      },
+      {
+        id: 'obj-004', code: 'OBJ. 004', year: 2025, category: 'commissions',
+        fileBases: ['Monument', 'Монумент', 'monument', 'Концепция монумента'], svg: 4, previewPos: '50% 45%',
+        en: {
+          title: 'Monument Concept (Public Commission)',
+          material: 'Sculptural concept & environmental visualization',
+          tag: 'PUBLIC COMMISSION',
+          status: 'Public commission',
+          desc: 'Development of an artistic sketch and architectural visualization for a public commission. The composition is built on an emotional contrast: a flock of cranes soars upward from a heavy, fractured, and richly textured base. The interplay of silhouette and evening lighting emphasizes a sense of weightlessness, motion, and ascent.'
+        },
+        ru: {
+          title: 'Концепция монумента (Госпроект)',
+          material: 'Эскиз, концепт-арт и визуализация в среде',
+          tag: 'ГОСПРОЕКТ',
+          status: 'Государственный проект',
+          desc: 'Разработка художественного эскиза и архитектурной визуализации для государственного проекта. Композиция построена на эмоциональном контрасте: из тяжелого, изломанного и фактурного основания вверх устремляется стая журавлей. Работа с силуэтом и вечерней подсветкой подчеркивает ощущение легкости, движения и взлета.'
+        }
+      },
+      {
+        id: 'obj-005', code: 'OBJ. 005', year: 2024, category: 'blockchain',
+        fileBases: ['INK ON BTC', 'INK', 'ink', 'ink-on-btc'], svg: 5, previewPos: '50% 30%',
+        en: {
+          title: 'INK ON BTC',
+          material: 'Hand-sculpting, molding, plastic casting',
+          tag: 'PLASTIC & WOOD',
+          status: 'Recognized by INK ON BTC team',
+          desc: 'Expressive, jagged plasticity and a sharp silhouette convey aggressive energy and motion. The rough, intentionally uneven texture and the contrast between the dark material and the warm wooden base highlight the character\'s nature and the "raw" aesthetic of Bitcoin art.'
+        },
+        ru: {
+          title: 'INK ON BTC',
+          material: 'Ручная лепка, формовка, литье из пластика',
+          tag: 'ПЛАСТИК И ДЕРЕВО',
+          status: 'Отмечена командой проекта INK ON BTC',
+          desc: 'Экспрессивная, рваная пластика и острый силуэт передают агрессивную энергию и движение. Грубая, намеренно неровная фактура и контраст темного материала с теплым деревом постамента подчеркивают характер персонажа и «сырую» эстетику Bitcoin-арта.'
+        }
+      },
+      {
+        id: 'obj-006', code: 'OBJ. 006', year: 2022, category: 'blockchain',
+        fileBases: ['FishyFam', 'fishyfam'], svg: 6, previewPos: '50% 18%',
+        en: {
+          title: 'FishyFam',
+          material: 'Hand-sculpting, molding, plastic casting',
+          tag: 'PRIVATE COLLECTION',
+          status: 'Recognized by FishyFam team, private collection',
+          desc: 'A grotesque, ironic image built on the contrast between a cute silhouette and predatory details—webbed wings and a tense grin. The charred wood at the base enhances the intimacy and totemic feel of the sculpture.'
+        },
+        ru: {
+          title: 'FishyFam',
+          material: 'Ручная лепка, формовка, литье из пластика',
+          tag: 'ЧАСТНАЯ КОЛЛЕКЦИЯ',
+          status: 'Отмечена командой FishyFam, частная коллекция',
+          desc: 'Гротескный, ироничный образ, построенный на контрасте милого силуэта и хищных деталей — перепончатых крыльев и напряженного оскала. Обожженное дерево в основании усиливает камерность и «тотемность» этой скульптуры.'
+        }
+      },
+      {
+        id: 'obj-007', code: 'OBJ. 007', year: 2023, category: 'blockchain',
+        fileBases: ['Mutant Shiba Club', 'Mutant Shiba', 'mutant-shiba', 'MSC'], svg: 7, previewPos: '50% 16%',
+        en: {
+          title: 'Mutant Shiba Club',
+          material: 'Hand-sculpting, molding, plastic casting',
+          tag: 'SCULPTURAL BUST',
+          status: 'Recognized by Mutant Shiba Club team',
+          desc: 'A sculptural portrait at the intersection of realism and acid pop art. Glossy drips of bright green slime flowing right onto the strict black pedestal "break" the classical bust form, adding dynamics and a rebellious mood to the piece.'
+        },
+        ru: {
+          title: 'Mutant Shiba Club',
+          material: 'Ручная лепка, формовка, литье из пластика',
+          tag: 'СКУЛЬПТУРНЫЙ БЮСТ',
+          status: 'Отмечена командой проекта Mutant Shiba Club',
+          desc: 'Скульптурный портрет на стыке реализма и кислотного поп-арта. Глянцевые потеки ярко-зеленой слизи, стекающие прямо на строгий черный постамент, «ломают» классическую форму бюста и добавляют работе динамики и хулиганского настроения.'
+        }
+      },
+      {
+        id: 'obj-008', code: 'OBJ. 008', year: 2022, category: 'blockchain',
+        fileBases: ['HAPEBEAST', 'Hapebeast', 'hapebeast'], svg: 8, previewPos: '50% 12%',
+        en: {
+          title: 'HAPEBEAST',
+          material: 'Hand-sculpting, molding, plastic casting',
+          tag: 'PRIVATE COLLECTION',
+          status: 'Recognized by HAPEBEAST team, private collection',
+          desc: 'A detailed figure in the aesthetic of cyberpunk and streetwear. The piece combines the complex mechanical plasticity of prosthetics, the texture of techwear, and color accents—crimson and metallic—that pull the entire composition together along the line of the katana.'
+        },
+        ru: {
+          title: 'HAPEBEAST',
+          material: 'Ручная лепка, формовка, литье из пластика',
+          tag: 'ЧАСТНАЯ КОЛЛЕКЦИЯ',
+          status: 'Отмечена командой HAPEBEAST, частная коллекция',
+          desc: 'Детализированная фигура в эстетике киберпанка и уличной моды. В работе сочетаются сложная механическая пластика протезов, текстура технологичной одежды и цветовые акценты — алый и металлик, которые собирают всю композицию вокруг линии катаны.'
+        }
+      },
+      {
+        id: 'obj-009', code: 'OBJ. 009', year: 2022, category: 'blockchain',
+        fileBases: ['BAYC', 'bayc'], svg: 2, previewPos: '50% 28%',
+        en: {
+          title: 'BAYC (Monochrome)',
+          material: 'Hand-sculpting, molding, plastic casting',
+          tag: 'MONOCHROME EDITION',
+          status: 'Texture of the Blockchain series',
+          desc: 'A reimagining of the most recognizable symbol of the NFT era in the spirit of a classical sculptural portrait. The rejection of color and the monochrome matte texture shift the focus from an internet meme to the form itself, turning a digital avatar into an ironic "monument" to modern crypto culture.'
+        },
+        ru: {
+          title: 'BAYC (Монохром)',
+          material: 'Ручная лепка, формовка, литье из пластика',
+          tag: 'МОНОХРОМ',
+          status: 'Серия «Фактура блокчейна»',
+          desc: 'Переосмысление самого узнаваемого символа эпохи NFT в духе классического скульптурного портрета. Отказ от цвета и монохромная матовая фактура смещают фокус с интернет-мема на саму форму, превращая цифровой аватар в ироничный «памятник» современной криптокультуре.'
+        }
+      },
+      {
+        id: 'obj-010', code: 'OBJ. 010', year: 2023, category: 'blockchain',
+        fileBases: ['NinjaStrategy', 'ninjastrategy'], svg: 5, previewPos: '50% 45%',
+        en: {
+          title: 'NinjaStrategy',
+          material: 'Hand-sculpting, molding, plastic casting',
+          tag: 'PRIVATE COLLECTION',
+          status: 'Recognized by NinjaStrategy team, private collection',
+          desc: 'An ironic and dynamic figure referencing pop culture and community spirit. Grotesque proportions, expressive facial features, and the contrast between the dark, dense texture and the playful vibe turn this sculpture into a charismatic art object with personality.'
+        },
+        ru: {
+          title: 'NinjaStrategy',
+          material: 'Ручная лепка, формовка, литье из пластика',
+          tag: 'ЧАСТНАЯ КОЛЛЕКЦИЯ',
+          status: 'Отмечена командой NinjaStrategy, частная коллекция',
+          desc: 'Ироничный и динамичный образ, отсылающий к поп-культуре и духу комьюнити. Гротескные пропорции, живая мимика и контраст темной, плотной фактуры с игривым сюжетом превращают скульптуру в харизматичный арт-объект с характером.'
+        }
+      },
+      {
+        id: 'obj-011', code: 'OBJ. 011', year: 2021, category: 'human',
+        fileBases: ['Композиция с быком', 'Bull', 'bull'], svg: 3, previewPos: '50% 45%',
+        en: {
+          title: 'Composition with a Bull (Diploma Work)',
+          material: 'Hand-sculpting',
+          tag: 'DIPLOMA WORK',
+          status: 'Art lyceum diploma work',
+          desc: 'Diploma project upon graduating from the art lyceum. The composition plays on the contrast between the powerful, massive form of the animal and the slender, elongated vertical of the human figure holding a staff. Lively, sketch-like modeling with an open texture emphasizes the inner dynamics and archaic, almost mythological feel of the scene.'
+        },
+        ru: {
+          title: 'Композиция с быком (Дипломная работа)',
+          material: 'Ручная лепка',
+          tag: 'ДИПЛОМНАЯ РАБОТА',
+          status: 'Дипломный проект МАХЛ РАХ',
+          desc: 'Дипломная работа по окончании художественного лицея. Скульптура построена на контрасте мощной, массивной массы животного и хрупкой, вытянутой вертикали человеческой фигуры с шестом. Живая, этюдная лепка с открытой фактурой подчеркивает внутреннюю динамику и архаичный, почти мифологический характер сюжета.'
+        }
+      },
+      {
+        id: 'obj-012', code: 'OBJ. 012', year: 2021, category: 'human',
+        fileBases: ['Портрет с натуры', 'Portrait from Life', 'portrait-life'], svg: 4, previewPos: '50% 35%',
+        en: {
+          title: 'Portrait from Life',
+          material: 'Hand-sculpting, sculpted from life (life-size)',
+          tag: 'LIFE-SIZE BUST',
+          status: 'Academic sculptural study',
+          desc: 'An academic life-size bust sculpted from life. Calm, composed plasticity and the subtle modeling of facial features and drapery convey psychological depth and quiet stillness, while preserving the living touch of the hand in the clay texture.'
+        },
+        ru: {
+          title: 'Портрет с натуры',
+          material: 'Ручная лепка, работа с натуры (натуральная величина)',
+          tag: 'НАТУРАЛЬНАЯ ВЕЛИЧИНА',
+          status: 'Академическая работа с натуры',
+          desc: 'Академический бюст в натуральную величину, выполненный с натуры. Спокойная, собранная пластика, мягкая проработка мимики и складок драпировки передают психологизм и внутреннюю тишину образа, сохраняя при этом живое прикосновение руки в фактуре глины.'
+        }
+      },
+      {
+        id: 'obj-013', code: 'OBJ. 013', year: 2023, category: 'fanart',
+        fileBases: ['Atomic Heart', 'atomic-heart', 'AtomicHeart'], svg: 6, previewPos: '50% 18%',
+        en: {
+          title: 'Atomic Heart (Interactive Art Object)',
+          material: 'Hand-sculpting, integrated electronics, smart voice-controlled lighting',
+          tag: 'INTERACTIVE OBJECT',
+          status: 'Recognized by game developers (Mundfish / Atomic Heart Community)',
+          desc: 'A robot sculpture from the Atomic Heart universe, blending Soviet retro-futurist aesthetics with functional design. The intricate mechanical limbs and heavy armored chassis are paired with a built-in smart voice-controlled lighting system—warm light glowing through the openings in the robot\'s head transforms the figurine into an atmospheric lamp and a living art object.'
+        },
+        ru: {
+          title: 'Atomic Heart (Интерактивный арт-объект)',
+          material: 'Ручная лепка, интеграция электроники, умная голосовая подсветка',
+          tag: 'ИНТЕРАКТИВНЫЙ ОБЪЕКТ',
+          status: 'Отмечена разработчиками (Mundfish / Atomic Heart Community)',
+          desc: 'Скульптура робота из вселенной игры Atomic Heart, объединяющая эстетику советского ретрофутуризма и функциональный дизайн. Детализированная механика конечностей и массивный корпус с маркировкой дополнены встроенной системой освещения с умным голосовым управлением — теплый свет, пробивающийся сквозь отверстия в голове робота, превращает фигурку в атмосферный ночник и живой арт-объект.'
+        }
+      },
+      {
+        id: 'obj-014', code: 'OBJ. 014', year: 2027, category: 'fanart',
+        isTgCard: true,
+        fileBases: ['TG', 'tg'], svg: 7, previewPos: '50% 50%',
+        en: {
+          title: 'TG (Upcoming Project)',
+          material: 'In development — follow updates in Telegram',
+          tag: '2027 · TELEGRAM',
+          status: 'Scheduled for release in 2027',
+          desc: 'Upcoming sculpture project scheduled for release in 2027. Follow the studio Telegram channel for behind-the-scenes progress and announcements.'
+        },
+        ru: {
+          title: 'TG (Будущий проект)',
+          material: 'В разработке — анонс и процесс в Telegram',
+          tag: '2027 · TELEGRAM',
+          status: 'Публикация запланирована на 2027 год',
+          desc: 'Будущий авторский проект, публикация которого запланирована на 2027 год. Следите за процессом создания в Telegram-канале.'
+        }
+      },
+      {
+        id: 'obj-015', code: 'OBJ. 015', year: 2023, category: 'web3art',
+        fileBases: ['Manga', 'Манга', 'BAYC x Mutant Shiba Club', 'manga'], svg: 8, previewPos: '50% 0%',
+        en: {
+          title: 'Manga Crossover: BAYC × Mutant Shiba Club',
+          material: 'Digital art, comic',
+          tag: 'DIGITAL COMIC',
+          status: '2D & Web3 series',
+          desc: 'A monochrome manga page featuring a duel between characters from the BAYC and Mutant Shiba Club collections. Executed in a comic style with a focus on panel layout and scene dynamics.'
+        },
+        ru: {
+          title: 'Манга-кроссовер: BAYC × Mutant Shiba Club',
+          material: 'Цифровая графика, комикс',
+          tag: 'КОМИКС / ГРАФИКА',
+          status: 'Раздел «2D и Web3»',
+          desc: 'Черно-белая страница манги с поединком персонажей из коллекций BAYC и Mutant Shiba Club. Работа выполнена в комикс-стилистике с акцентом на раскадровку и динамику сцены.'
+        }
+      },
+      {
+        id: 'obj-016', code: 'OBJ. 016', year: 2023, category: 'web3art',
+        fileBases: ['NFT', 'Original NFT', 'Авторский NFT-проект', 'nft-project'], svg: 5, previewPos: '50% 25%',
+        en: {
+          title: 'Original NFT Project (Character Design)',
+          material: 'Digital illustration, character design',
+          tag: 'ORIGINAL PROJECT',
+          status: 'Original project',
+          desc: 'A lineup of characters for an original NFT project. Expressive linework and detailed traits unite wildly different archetypes—from cyborgs and zombies to ironic street and pop-culture personas—forming a cohesive and recognizable visual identity for the collection.'
+        },
+        ru: {
+          title: 'Авторский NFT-проект (Дизайн персонажей)',
+          material: 'Цифровая иллюстрация, дизайн персонажей',
+          tag: 'АВТОРСКИЙ ПРОЕКТ',
+          status: 'Авторский проект',
+          desc: 'Серия персонажей для собственного NFT-проекта. Выразительный контур и детальная проработка черт объединяют совершенно разные образы — от киборгов и зомби до ироничных уличных и поп-культурных типажей, выстраивая цельную и узнаваемую визуальную систему коллекции.'
+        }
+      },
+      {
+        id: 'obj-017', code: 'OBJ. 017', year: 2023, category: 'web3art',
+        fileBases: ['Web3', 'Crypto', 'Арт для криптопроекта', 'web3-art'], svg: 1, previewPos: '50% 15%',
+        en: {
+          title: 'Web3 Community Illustration',
+          material: 'Digital illustration',
+          tag: 'DIGITAL ILLUSTRATION',
+          status: 'Web3 community artwork',
+          desc: 'An illustration for a crypto project combining key memes and visual tropes of the Web3 community: bull-market charts, Pepe, the bear market, and the supercar motif.'
+        },
+        ru: {
+          title: 'Арт для криптопроекта',
+          material: 'Цифровая иллюстрация',
+          tag: 'ЦИФРОВАЯ ИЛЛЮСТРАЦИЯ',
+          status: 'Иллюстрация для криптопроекта',
+          desc: 'Иллюстрация для криптопроекта, объединяющая ключевые мемы и визуальные коды Web3-сообщества: графики роста, Пепе, «бычий» рынок и образ суперкара в руках Виталия Бутерина.'
+        }
+      }
+    ];
+
+    /* ==========================================================================
+       4. CREATION ARCHIVE SLIDESHOW (Way)
+       ========================================================================== */
+    const WAY_SLIDES = [
+      { code: 'ARCHIVE 01', fileBases: ['Way (0)'], svg: 'workshop', en: 'SHOV — sculptural modeling process in the studio', ru: 'SHOV — процесс лепки и проработки рельефа в мастерской' },
+      { code: 'ARCHIVE 02', fileBases: ['Way (2)'], svg: 2, en: 'State Tretyakov Gallery — "Time, Forward!" Festival exhibition', ru: 'Государственная Третьяковская галерея — экспозиция фестиваля «Время, вперёд!»' },
+      { code: 'ARCHIVE 03', fileBases: ['Way (3)'], svg: 3, en: 'BAYC Monochrome — silicone molding & casting stage', ru: 'BAYC Монохром — этап формовки и подготовки к литью' },
+      { code: 'ARCHIVE 04', fileBases: ['Way (4)'], svg: 4, en: 'Metal fabrication & industrial sheet-metal inserts', ru: 'Работа с металлом и подготовка индустриальных вставок' },
+      { code: 'ARCHIVE 05', fileBases: ['Way (6)'], svg: 5, en: 'AGROSALON Award — finished resin & metal prototype', ru: 'Награда «Агросалон» — готовый прототип из смолы и металла' },
+      { code: 'ARCHIVE 06', fileBases: ['Way (7)'], svg: 6, en: 'Small-batch production — series of 25 exhibition awards', ru: 'Мелкосерийное производство — партия из 25 выставочных наград' },
+      { code: 'ARCHIVE 07', fileBases: ['Way (8)'], svg: 7, en: 'Casting & finishing workshop table', ru: 'Рабочий стол мастерской на этапе литья и финишной обработки' }
+    ];
+
+    /* ==========================================================================
+       5. BIOGRAPHY (11 PARAGRAPHS), CV & PRESS DATA
+       ========================================================================== */
+    const BIO_PARAGRAPHS = {
+      en: [
+        'I am an artist who can not only conceive and illustrate an object, but also build it hands-on from scratch—from the initial sketch and master model to molding, casting, surface finishing, assembly, and the final piece.',
+        'In 2013, I entered the Moscow Academic Art Lyceum of the Russian Academy of Arts (MAHL RAH), Department of Sculpture, studying there until 2021. I received rigorous professional training in academic sculpture, drawing, color theory, and spatial composition.',
+        'Since 2018, I have worked in parallel in digital art: creating illustrations and visual projects using raster graphics, 3D, animation, and video editing. I contributed to NFT projects not only as an artist, but also as a Lead Artist—defining visual direction, briefing artists, delegating tasks, and overseeing final quality.',
+        'The core of my hands-on practice is physical object creation and artistic production. I work with epoxy resins, silicone, wood, stone, metal, plastics, and diverse modeling and finishing materials. My workflow covers sculpting, master models, silicone molds, casting, assembly, sanding, painting, and final finishing—including small-batch series and bespoke commercial pieces.',
+        'I work with metal, including sheet metal and liquid metal compounds: selecting materials for specific visual effects, developing sketches, fabricating and integrating metal components into sculptural objects, and completing surface treatment and finishing.',
+        'I have hands-on experience with 3D printing and prototyping, integrating printed components directly into physical art objects. I navigate production pipelines confidently and select the right technology for each creative and engineering challenge.',
+        'I collaborated with Rostselmash / AGROSALON on the design and fabrication of exhibition awards—executing the full production cycle: form development, prototyping, designing metal inserts and production drawings for sheet metal cutting, 3D-printed components, casting, assembly, and final finishing.',
+        'I have also created fan-art sculptures inspired by video game universes; selected pieces received recognition from major gaming communities and industry studios, including Mundfish / Atomic Heart.',
+        'I have participated in international and Russian exhibition projects, including Football Market 2017 at Expocentre in Moscow, the "Moscow–Verona" exhibition at the Russian House in Verona, Italy, and the "Time, Forward!" Festival 2023 at the State Tretyakov Gallery—where my work entered the exhibition, received jury recognition, and was acquired.',
+        'Beyond sculpture and digital art, I have experience in artistic decoration, complex sculptural figures, mural painting, and video production.',
+        'I bring broad practical mastery of materials, tools, and production workflows—quickly adopting new technologies, solving unfamiliar tasks independently, and carrying every project from concept to finished object.'
+      ],
+      ru: [
+        'Я художник, который умеет не только придумать и нарисовать объект, но и самостоятельно сделать его руками — от первого эскиза и мастер-модели до формы, литья, обработки, сборки и готового изделия.',
+        'В 2013 году поступил в Московский академический художественный лицей при Российской академии художеств (МАХЛ РАХ) на отделение скульптуры, где обучался до 2021 года. Получил профессиональную подготовку в области академической скульптуры, рисунка, цветовой и пространственной композиции.',
+        'С 2018 года параллельно занимаюсь digital art: создаю иллюстрации и визуальные проекты, работаю с растровой графикой, 3D, анимацией и видеомонтажом. Принимал участие в NFT-проектах не только как художник, но и как Lead Artist: формировал визуальное направление, ставил задачи другим художникам, распределял работу и контролировал качество результата.',
+        'Основное направление моей практической деятельности — создание физических объектов и художественное производство. Работал с эпоксидными смолами, силиконом, деревом, камнем, металлом, пластиками и различными материалами для моделирования и отделки. Занимаюсь лепкой, изготовлением мастер-моделей, силиконовых форм, литьём, сборкой, шлифовкой, покраской и финишной обработкой изделий. Имею опыт создания небольших серий и индивидуальных коммерческих объектов.',
+        'Работаю с металлом, в том числе с листовыми и жидкими составами: могу подобрать материал под необходимый визуальный эффект, разработать эскиз, изготовить и интегрировать металлические элементы в художественный объект, после чего выполнить обработку и финишную отделку.',
+        'Имею опыт работы с 3D-печатью и прототипированием — использовал напечатанные детали непосредственно при создании физических художественных объектов. Хорошо ориентируюсь в производственных процессах и умею самостоятельно подобрать технологию под поставленную задачу.',
+        'Сотрудничал с Ростсельмаш / «Агросалон» — разработка и изготовление выставочных наград. Полный цикл работы над художественным объектом: разработка формы, создание прототипа, проектирование металлических элементов и подготовка производственных чертежей, по которым детали из листового металла изготавливались на производстве, последующая интеграция деталей в объект и финишная обработка. В проекте также применялись элементы, изготовленные методом 3D-печати.',
+        'Также создавал фан-арт по игровым проектам; отдельные работы получали внимание со стороны крупных игровых сообществ и представителей игровой индустрии, в том числе Mundfish / Atomic Heart.',
+        'Участвовал в международных и российских выставочных проектах, включая Football Market 2017 в ЦВК «Экспоцентр» в Москве, выставку «Москва–Верона» в «Русском доме» в Вероне, Италия, и фестиваль «Время, вперёд!» 2023, Государственная Третьяковская галерея — работа вошла в экспозицию фестиваля, была отмечена жюри и продана по итогам выставки.',
+        'Помимо скульптуры и digital-направления, имею опыт художественного декорирования, работы с мастикой и создания сложных декоративных фигур, росписи стен и видеопроизводства.',
+        'Обладаю широким практическим опытом работы с материалами, инструментами и производственными процессами. Быстро осваиваю новые технологии, умею самостоятельно разбираться в незнакомых задачах и доводить работу от идеи и эскиза до готового изделия.'
+      ]
+    };
+
+    const CV_DATA = {
+      en: {
+        left: [
+          {
+            group: 'education',
+            heading: 'EDUCATION',
+            items: [
+              { year: '2013–2021 —', text: 'Moscow Academic Art Lyceum of the Russian Academy of Arts (MAHL RAH), Sculpture Department' }
+            ]
+          },
+          {
+            group: 'exhibitions',
+            heading: 'EXHIBITIONS & FESTIVALS',
+            items: [
+              { year: '2024 —', text: 'AGROSALON International Exhibition (25 custom awards for Rostselmash), Moscow' },
+              { year: '2023 —', text: '"Time, Forward!" Festival, State Tretyakov Gallery, Moscow ("SHOV" exhibited, jury-recognized & sold)' },
+              { year: '2017 —', text: 'Football Market 2017, Expocentre Fairgrounds, Moscow' },
+              { year: 'Exhibition —', text: '"Moscow–Verona" Exhibition, Russian House, Verona, Italy' }
+            ]
+          }
+        ],
+        right: [
+          {
+            group: 'recognition',
+            heading: 'COMMISSIONS, RECOGNITION & WEB3',
+            items: [
+              { year: '2026 —', text: 'Rostselmash — custom corporate souvenir ("Tractor" Pen Holder)' },
+              { year: '2024 —', text: 'Rostselmash / AGROSALON — full-cycle design & fabrication of 25 exhibition awards' },
+              { year: '2024 —', text: 'Official recognition by the INK ON BTC team' },
+              { year: '2023 —', text: 'Official Mundfish / Atomic Heart Community feature & recognition' },
+              { year: '2023 —', text: 'Recognition by Mutant Shiba Club & NinjaStrategy teams' },
+              { year: '2022 —', text: 'Recognition by FishyFam & HAPEBEAST teams' },
+              { year: '2018–Present —', text: 'Lead Artist & Digital Artist for Web3 / NFT collections' }
+            ]
+          },
+          {
+            group: 'collections',
+            heading: 'COLLECTIONS & PRACTICE',
+            text: 'Works held in private collections (Tretyakov Gallery festival sale, FishyFam, HAPEBEAST, NinjaStrategy). Multidisciplinary full-cycle workshop practice: hand-sculpting, silicone molding, resin & plastic casting, sheet & liquid metal, and 3D prototyping.'
+          }
+        ]
+      },
+      ru: {
+        left: [
+          {
+            group: 'education',
+            heading: 'ОБРАЗОВАНИЕ',
+            items: [
+              { year: '2013–2021 —', text: 'Московский академический художественный лицей при Российской академии художеств (МАХЛ РАХ), отделение скульптуры' }
+            ]
+          },
+          {
+            group: 'exhibitions',
+            heading: 'ВЫСТАВКИ И ФЕСТИВАЛИ',
+            items: [
+              { year: '2024 —', text: 'Международная выставка «Агросалон» (25 авторских наград для Ростсельмаш), Москва' },
+              { year: '2023 —', text: 'Фестиваль «Время, вперёд!», Государственная Третьяковская галерея, Москва (работа «SHOV» вошла в экспозицию, отмечена жюри и продана)' },
+              { year: '2017 —', text: 'Football Market 2017, ЦВК «Экспоцентр», Москва' },
+              { year: 'Выставка —', text: 'Выставка «Москва–Верона», «Русский дом» в Вероне, Италия' }
+            ]
+          }
+        ],
+        right: [
+          {
+            group: 'recognition',
+            heading: 'ЗАКАЗЫ, ПРИЗНАНИЕ И WEB3',
+            items: [
+              { year: '2026 —', text: 'Ростсельмаш — корпоративный сувенир (карандашница «Трактор»)' },
+              { year: '2024 —', text: 'Ростсельмаш / «Агросалон» — полный цикл разработки и производства 25 выставочных наград' },
+              { year: '2024 —', text: 'Официальная отметка команды проекта INK ON BTC' },
+              { year: '2023 —', text: 'Публикация и внимание официального сообщества Mundfish / Atomic Heart' },
+              { year: '2023 —', text: 'Отметки команд Mutant Shiba Club и NinjaStrategy' },
+              { year: '2022 —', text: 'Отметки команд FishyFam и HAPEBEAST' },
+              { year: '2018–н.в. —', text: 'Lead Artist и цифровой художник в Web3 / NFT-проектах' }
+            ]
+          },
+          {
+            group: 'collections',
+            heading: 'КОЛЛЕКЦИИ И ПРАКТИКА',
+            text: 'Работы находятся в частных коллекциях (приобретение по итогам фестиваля в Третьяковской галерее, FishyFam, HAPEBEAST, NinjaStrategy). Полный цикл художественного производства: ручная лепка, силиконовые формы, литьё из смол и пластиков, листовой и жидкий металл, 3D-прототипирование.'
+          }
+        ]
+      }
+    };
+
+    const PRESS_DATA = {
+      en: {
+        left: [
+          {
+            group: 'articles',
+            heading: 'FEATURES & MEDIA MENTIONS',
+            items: [
+              {
+                year: '2023 —',
+                text: 'Official Mundfish / Atomic Heart Community (VK): Feature & spotlight on the interactive voice-controlled Atomic Heart robot sculpture',
+                link: LINKS.vkMundfish,
+                linkText: '[ Read → ]'
+              }
+            ]
+          },
+          {
+            group: 'spotlights',
+            heading: 'PROJECT TEAM SPOTLIGHTS & WEB3 ARCHIVE',
+            items: [
+              { year: '2024 —', text: 'INK ON BTC Team Recognition (Bitcoin Ordinals Sculpture)' },
+              { year: '2023 —', text: 'Mutant Shiba Club & NinjaStrategy Official Team Features' },
+              { year: '2022 —', text: 'FishyFam & HAPEBEAST Official Team Features' }
+            ]
+          }
+        ],
+        right: [
+          {
+            group: 'archives',
+            heading: 'EXHIBITION ARCHIVES & CATALOGS',
+            items: [
+              { year: '2024 —', text: 'AGROSALON International Exhibition / Rostselmash Awards Production Archive' },
+              { year: '2023 —', text: '"Time, Forward!" Contemporary Art Festival — State Tretyakov Gallery Exhibition Record' },
+              { year: 'Archive —', text: '"Moscow–Verona" Exhibition Archive — Russian House, Verona, Italy' }
+            ]
+          }
+        ]
+      },
+      ru: {
+        left: [
+          {
+            group: 'articles',
+            heading: 'СТАТЬИ И УПОМИНАНИЯ В СМИ',
+            items: [
+              {
+                year: '2023 —',
+                text: 'Официальное сообщество Mundfish / Atomic Heart (VK): публикация и отметка интерактивной скульптуры робота с голосовым управлением',
+                link: LINKS.vkMundfish,
+                linkText: '[ Читать → ]'
+              }
+            ]
+          },
+          {
+            group: 'spotlights',
+            heading: 'ОТМЕТКИ КОМАНД И WEB3-АРХИВ',
+            items: [
+              { year: '2024 —', text: 'Отметка команды проекта INK ON BTC (скульптура Bitcoin Ordinals)' },
+              { year: '2023 —', text: 'Официальные упоминания команд Mutant Shiba Club и NinjaStrategy' },
+              { year: '2022 —', text: 'Официальные упоминания команд FishyFam и HAPEBEAST' }
+            ]
+          }
+        ],
+        right: [
+          {
+            group: 'archives',
+            heading: 'ВЫСТАВОЧНЫЕ АРХИВЫ И КАТАЛОГИ',
+            items: [
+              { year: '2024 —', text: 'Международная выставка «Агросалон» / Ростсельмаш — архив производства серии наград' },
+              { year: '2023 —', text: 'Фестиваль современного искусства «Время, вперёд!» — экспозиционный архив Третьяковской галереи' },
+              { year: 'Архив —', text: 'Выставка «Москва–Верона» — «Русский дом» в Вероне, Италия' }
+            ]
+          }
+        ]
+      }
+    };
+
+    const SERIES_DESCRIPTIONS = {
+      en: {
+        all: 'A curated selection of 17 sculptural, commercial, Web3, and digital works (2018–2027) uniting traditional plasticity, engineering, and contemporary visual culture.',
+        commissions: 'Commercial, corporate, and monumental projects created to order. From initial sketches and industrial design to small-batch production and visualization, each piece is crafted at the intersection of fine art sculpture, engineering, and modern technology.',
+        blockchain: 'A series of sculptures exploring the boundary between Web3 digital culture and traditional plasticity. Characters from iconic NFT collections—ranging from the Ethereum ecosystem to Bitcoin Ordinals—gain weight, volume, and a living, hand-crafted texture. It is an attempt to "ground" intangible digital art, transforming virtual avatars into tangible artifacts.',
+        human: 'Fine art and academic sculptures centered on the human figure, character, labor, and plastic interaction with space. Spanning from classical life-size portraiture to exhibition art objects, this section highlights an interest in expressive modeling, anatomy, dynamic silhouettes, and the materiality of form.',
+        fanart: 'Original sculptures and interactive art objects inspired by iconic video games, cinema, and pop culture. In these pieces, recognizable characters are reimagined through hand-sculpting, intricate detailing, and the integration of modern technology.',
+        web3art: 'Digital illustrations, comics, and character design for Web3 projects and original collections.'
+      },
+      ru: {
+        all: 'Кураторская подборка из 17 скульптурных, коммерческих, Web3 и цифровых работ (2018–2027) на стыке классической пластики, инженерии и современной культуры.',
+        commissions: 'Коммерческие, корпоративные и монументальные проекты, выполненные по индивидуальному заказу. От первых эскизов и промышленного проектирования до мелкосерийного производства и визуализации — каждый объект создается на стыке авторской скульптуры, инженерии и современных технологий.',
+        blockchain: 'Серия скульптур, исследующая границу между цифровой культурой Web3 и традиционной пластикой. Персонажи культовых NFT-коллекций — от экосистемы Ethereum до ординалов на Bitcoin — обретают вес, объем и живую ручную фактуру. Это попытка «заземлить» нематериальное цифровое искусство, превратив виртуальные аватары в осязаемые артефакты.',
+        human: 'Станковые и академические работы, в центре которых — человек, его характер, труд и пластическое взаимодействие с пространством. От классического портрета с натуры до выставочных арт-объектов: эта серия раскрывает интерес к живой лепке, анатомии, динамике силуэта и выразительности материала.',
+        fanart: 'Авторские скульптуры и интерактивные арт-объекты, вдохновленные культовыми видеоиграми, кино и поп-культурой. В этих работах узнаваемые образы переосмысляются через ручную лепку, сложную детализацию и интеграцию современных технологий.',
+        web3art: 'Цифровые иллюстрации, комиксы и дизайн персонажей для Web3-проектов и авторских коллекций.'
+      }
+    };
+
+    /* ==========================================================================
+       6. STRICT BILINGUAL UI DICTIONARY (DEFAULT: EN)
+       ========================================================================== */
+    const I18N = {
+      en: {
+        headerSub: 'SELECTED WORKS / ARCHIVE 2018–2027',
+        mobHome: 'Home', mobPress: 'Press',
+        navWorks: 'Selected Works', navStatement: 'Statement', navBio: 'Biography', navExhibitions: 'Exhibitions', navContacts: 'Contacts',
+        lblMaterial: 'MATERIAL:', lblDimensions: 'DIMENSIONS:', lblExhibition: 'EXHIBITION:',
+        exploreWorks: 'EXPLORE WORKS ↓', viewDetails: 'VIEW DETAILS [→]', scrollToNav: 'SCROLL TO NAVIGATE',
+        worksCode: 'WORKS & PROJECTS', worksSub: 'SELECTED WORKS & SERIES (2018–2027)',
+        fltCommissions: 'CUSTOM COMMISSIONS', fltBlockchain: 'TEXTURE OF THE BLOCKCHAIN', fltHuman: 'HUMAN & FORM', fltFanart: 'FAN ART', fltWeb3: '2D & WEB3',
+        archiveView: 'ARCHIVE VIEW ↓', gridView: 'GRID VIEW ↑', filterByYear: 'PERIOD: 2018–2027', scrollExplore: 'SCROLL TO EXPLORE MORE',
+        stCode: 'ARTIST STATEMENT', stSub: 'PRACTICE & PHILOSOPHY',
+        stSideDesc: 'A reflection on sculptural language, physical transformation, and the dialogue between digital and material form.',
+        stFocus: '[ FOCUS AREAS ]', stF1: 'MATERIAL TENSION', stF2: 'FULL-CYCLE FABRICATION', stF3: 'PHYSICAL VS DIGITAL', stF4: 'SCULPTURAL PLASTICITY', stF5: 'PROCESS-DRIVEN METHOD',
+        stLead: 'In my artistic practice, I explore the relationship between form, material, and space—bridging physical sculpture, casting, metal fabrication, and digital visual pipelines.',
+        stP1: 'I approach every object as a full-cycle investigation: from initial sketch and clay master model to silicone molds, resin and plastic casting, sheet metal engineering, and 3D prototyping. Material, texture, mass, and structure become independent carriers of meaning.',
+        stP2: 'For me, the process of creation is as vital as the finished sculpture itself—uniting classical academic training with engineering precision and contemporary visual culture.',
+        wayCapTitle: 'CREATION ARCHIVE',
+        readBio: 'READ BIOGRAPHY ↓', archiveViewPlain: 'ARCHIVE VIEW', scrollContinue: 'SCROLL TO CONTINUE',
+        bioCode: 'BIOGRAPHY', bioSub: 'BACKGROUND & PRACTICE',
+        bioSideDesc: 'Worldwide. MAHL RAH (Sculpture, 2013–2021). Full-cycle physical sculpture, metal fabrication, digital art & Web3 Lead Artist.',
+        bioKey: '[ KEY ACHIEVEMENTS ]', bioBiblio: 'PRESS & MEDIA',
+        bioScrollLabel: 'SCROLL INSIDE BIOGRAPHY TEXT', bioScrollBtn: '[ ↓ SCROLL TEXT ]',
+        bioCapTitle: 'ROMAN ANDREEVICH // ARTIST PORTRAIT',
+        viewExhibitions: 'EXHIBITIONS & CV ↓', artistDossier: 'ARTIST DOSSIER',
+        cvSub: 'EXHIBITION RECORD', cvAll: '[ ALL RECORDS ]', cvEdu: 'EDUCATION', cvExhib: 'EXHIBITIONS & FESTIVALS', cvRecog: 'COMMISSIONS & RECOGNITION', cvCollections: 'COLLECTIONS & PRACTICE',
+        viewPress: 'PRESS & PUBLICATIONS ↓', mediaDossier: 'MEDIA DOSSIER',
+        pressSub: 'PRESS & PUBLICATIONS', pressSelected: '[ SELECTED PRESS ]', pressArticles: 'FEATURES & MENTIONS', pressSpotlights: 'TEAM SPOTLIGHTS', pressArchives: 'EXHIBITION ARCHIVES',
+        viewContacts: 'CONTACT & INQUIRIES ↓', directChannels: 'DIRECT CHANNELS',
+        contactSub: 'CONTACT & INQUIRIES', getInTouch: '[ GET IN TOUCH ]', sideEmail: 'EMAIL DIRECT',
+        contactGen: 'GENERAL & WORK INQUIRIES',
+        contactGenDesc: 'For exhibitions, collaborations, custom commissions, and artwork acquisitions, please reach out directly.',
+        contactEmail: 'PRIMARY EMAIL', contactEmailSub: 'Click the address above to copy, or open your mail client below.',
+        writeEmail: '[ Write Email → ]', contactTgDirect: 'TELEGRAM DIRECT', contactTgSub: 'Fast direct messaging for project inquiries.', msgTg: '[ Message on Telegram → ]',
+        contactLocHead: 'LOCATION', contactLocVal: 'Worldwide', contactLocSub: 'Available globally for exhibitions, commissions, and collaborations.',
+        contactSocial: 'SOCIAL NETWORKS & CHANNELS', contactTgChHead: 'TELEGRAM CHANNEL',
+        contactChSub: 'Studio process, project updates, and 2027 announcements.', openChannel: '[ Open Channel → ]',
+        contactVkSub: 'Direct contact, updates, and portfolio archive.', openVk: '[ Open VK → ]',
+        contactIgSub: 'Studio process, finished objects, and exhibition highlights.', viewIg: '[ View Instagram → ]',
+        backToTop: 'BACK TO TOP ↑', siteCredit: 'SITE DESIGN & DEVELOPMENT BY ROMANANDREEVICH',
+        sec03Status: 'SECTION 03 OF 07 [→]', sec04Status: 'SECTION 04 OF 07 [→]',
+        sec05Status: 'SECTION 05 OF 07 [→]', sec06Status: 'SECTION 06 OF 07 [→]', sec07Status: 'SECTION 07 OF 07',
+        btnPrev: '[ ← PREV ]', btnNext: '[ NEXT → ]',
+        modalLblYear: 'YEAR:', modalLblMat: 'TECHNIQUE:', modalLblDim: 'FORMAT:', modalLblStatus: 'STATUS / CLIENT:',
+        zoomBadge: 'HOVER TO ZOOM 2.25× · CLICK 3.2×', zoomBadgeActive: 'ZOOM 3.2× · CLICK TO RESET',
+        cursorView: '[ VIEW → ]', cursorCopy: '[ COPY ]', cursorTg: '[ 2027 · TG → ]', cursorZoom: '[ ZOOM ]',
+        toastCopied: 'EMAIL COPIED TO CLIPBOARD', menuOpen: '[ MENU ]', menuClose: '[ CLOSE ]'
+      },
+      ru: {
+        headerSub: 'ИЗБРАННЫЕ РАБОТЫ / АРХИВ 2018–2027',
+        mobHome: 'Главная', mobPress: 'Пресса',
+        navWorks: 'Работы', navStatement: 'Высказывание', navBio: 'Биография', navExhibitions: 'Выставки', navContacts: 'Контакты',
+        lblMaterial: 'МАТЕРИАЛ:', lblDimensions: 'РАЗМЕРЫ:', lblExhibition: 'ВЫСТАВКА:',
+        exploreWorks: 'СМОТРЕТЬ РАБОТЫ ↓', viewDetails: 'ПОДРОБНЕЕ [→]', scrollToNav: 'ЛИСТАЙТЕ ВНИЗ',
+        worksCode: 'РАБОТЫ И ПРОЕКТЫ', worksSub: 'ИЗБРАННЫЕ РАБОТЫ И СЕРИИ (2018–2027)',
+        fltCommissions: 'АВТОРСКИЕ ЗАКАЗЫ', fltBlockchain: 'ФАКТУРА БЛОКЧЕЙНА', fltHuman: 'ЧЕЛОВЕК И ФОРМА', fltFanart: 'ФАН-АРТ', fltWeb3: '2D И WEB3',
+        archiveView: 'ТАБЛИЦА АРХИВА ↓', gridView: 'СЕТКА РАБОТ ↑', filterByYear: 'ПЕРИОД: 2018–2027', scrollExplore: 'ЛИСТАЙТЕ ДЛЯ ПРОСМОТРА',
+        stCode: 'ВЫСКАЗЫВАНИЕ', stSub: 'ПРАКТИКА И ФИЛОСОФИЯ',
+        stSideDesc: 'Размышление о скульптурном языке, физической трансформации и диалоге цифрового и материального.',
+        stFocus: '[ КЛЮЧЕВЫЕ ТЕМЫ ]', stF1: 'НАПРЯЖЕНИЕ МАТЕРИАЛА', stF2: 'ПОЛНЫЙ ЦИКЛ ПРОИЗВОДСТВА', stF3: 'ФИЗИЧЕСКОЕ И ЦИФРОВОЕ', stF4: 'СКУЛЬПТУРНАЯ ПЛАСТИКА', stF5: 'ПРОЦЕССУАЛЬНЫЙ МЕТОД',
+        stLead: 'В своей художественной практике я исследую взаимосвязь формы, материала и пространства — соединяя физическую скульптуру, литьё, работу с металлом и цифровые пайплайны.',
+        stP1: 'Я подхожу к каждому объекту как к полному циклу: от первого эскиза и мастер-модели до силиконовых форм, литья из смол и пластиков, инженерии листового металла и 3D-прототипирования. Материал, фактура, масса и конструкция становятся самостоятельными носителями смысла.',
+        stP2: 'Процесс создания для меня так же важен, как и завершённый объект — соединение академической школы, инженерной точности и современного визуального языка.',
+        wayCapTitle: 'АРХИВ СОЗДАНИЯ',
+        readBio: 'ЧИТАТЬ БИОГРАФИЮ ↓', archiveViewPlain: 'АРХИВ', scrollContinue: 'ЛИСТАЙТЕ ДАЛЬШЕ',
+        bioCode: 'БИОГРАФИЯ', bioSub: 'ОБРАЗОВАНИЕ И ПРАКТИКА',
+        bioSideDesc: 'По всему миру. МАХЛ РАХ (скульптура, 2013–2021). Полный цикл создания физических объектов, металл, литьё, digital art и Web3 Lead Artist.',
+        bioKey: '[ ДОСТИЖЕНИЯ ]', bioBiblio: 'СМИ И ПРЕССА',
+        bioScrollLabel: 'ПРОКРУТКА ТЕКСТА БИОГРАФИИ', bioScrollBtn: '[ ↓ ЛИСТАТЬ ТЕКСТ ]',
+        bioCapTitle: 'РОМАН АНДРЕЕВИЧ // ПОРТРЕТ ХУДОЖНИКА',
+        viewExhibitions: 'ВЫСТАВКИ И CV ↓', artistDossier: 'ДОСЬЕ ХУДОЖНИКА',
+        cvSub: 'ВЫСТАВОЧНАЯ ХРОНОЛОГИЯ', cvAll: '[ ВСЕ РАЗДЕЛЫ ]', cvEdu: 'ОБРАЗОВАНИЕ', cvExhib: 'ВЫСТАВКИ И ФЕСТИВАЛИ', cvRecog: 'ЗАКАЗЫ И ПРИЗНАНИЕ', cvCollections: 'КОЛЛЕКЦИИ И ПРАКТИКА',
+        viewPress: 'СМИ И ПУБЛИКАЦИИ ↓', mediaDossier: 'МЕДИА-ДОСЬЕ',
+        pressSub: 'СМИ И ПУБЛИКАЦИИ', pressSelected: '[ ИЗБРАННАЯ ПРЕССА ]', pressArticles: 'СТАТЬИ И УПОМИНАНИЯ', pressSpotlights: 'ОТМЕТКИ КОМАНД', pressArchives: 'АРХИВЫ ВЫСТАВОК',
+        viewContacts: 'КОНТАКТЫ И ЗАПРОСЫ ↓', directChannels: 'ПРЯМЫЕ КАНАЛЫ',
+        contactSub: 'КОНТАКТЫ И ЗАПРОСЫ', getInTouch: '[ СВЯЗАТЬСЯ ]', sideEmail: 'ПОЧТА НАПРЯМУЮ',
+        contactGen: 'ОБЩИЕ И РАБОЧИЕ ЗАПРОСЫ',
+        contactGenDesc: 'По вопросам выставок, коллабораций, авторских заказов и приобретения работ обращайтесь напрямую.',
+        contactEmail: 'ОСНОВНАЯ ПОЧТА', contactEmailSub: 'Нажмите на адрес выше, чтобы скопировать, или откройте почтовый клиент.',
+        writeEmail: '[ Написать на почту → ]', contactTgDirect: 'ЛИЧНЫЙ TELEGRAM', contactTgSub: 'Прямая связь для быстрого ответа по проектам.', msgTg: '[ Написать в Telegram → ]',
+        contactLocHead: 'ЛОКАЦИЯ', contactLocVal: 'По всему миру', contactLocSub: 'Открыт для выставок, авторских заказов и международных коллабораций.',
+        contactSocial: 'СОЦСЕТИ И КАНАЛЫ', contactTgChHead: 'TELEGRAM-КАНАЛ',
+        contactChSub: 'Процессы в мастерской, новости проектов и анонсы 2027.', openChannel: '[ Открыть канал → ]',
+        contactVkSub: 'Прямая связь, обновления и архив работ.', openVk: '[ Открыть VK → ]',
+        contactIgSub: 'Процесс создания, готовые объекты и выставки.', viewIg: '[ Открыть Instagram → ]',
+        backToTop: 'НАВЕРХ ↑', siteCredit: 'ДИЗАЙН И РАЗРАБОТКА САЙТА: ROMANANDREEVICH',
+        sec03Status: 'РАЗДЕЛ 03 ИЗ 07 [→]', sec04Status: 'РАЗДЕЛ 04 ИЗ 07 [→]',
+        sec05Status: 'РАЗДЕЛ 05 ИЗ 07 [→]', sec06Status: 'РАЗДЕЛ 06 ИЗ 07 [→]', sec07Status: 'РАЗДЕЛ 07 ИЗ 07',
+        btnPrev: '[ ← НАЗАД ]', btnNext: '[ ДАЛЕЕ → ]',
+        modalLblYear: 'ГОД:', modalLblMat: 'ТЕХНИКА:', modalLblDim: 'ФОРМАТ:', modalLblStatus: 'СТАТУС / ЗАКАЗЧИК:',
+        zoomBadge: 'НАВЕДИТЕ ДЛЯ ЛУПЫ 2.25× · КЛИК 3.2×', zoomBadgeActive: 'ЛУПА 3.2× · КЛИК ДЛЯ СБРОСА',
+        cursorView: '[ ОТКРЫТЬ → ]', cursorCopy: '[ КОПИР. ]', cursorTg: '[ 2027 · TG → ]', cursorZoom: '[ ЛУПА ]',
+        toastCopied: 'EMAIL СКОПИРОВАН В БУФЕР', menuOpen: '[ МЕНЮ ]', menuClose: '[ ЗАКРЫТЬ ]'
+      }
+    };
+
+    /* ==========================================================================
+       7. APPLICATION STATE & RESPONSIVE HELPER
+       ========================================================================== */
+    const state = {
+      lang: 'en', // DEFAULT LANGUAGE: ENGLISH
+      slide: 0,
+      totalSlides: 7,
+      isTransitioning: false,
+      filter: 'all',
+      page: 0,
+      archiveMode: false,
+      modalMode: 'work',
+      modalWorkIndex: 0,
+      wayIndex: 0,
+      wayPaused: false,
+      zoomDeep: false
+    };
+
+    function isMobileView() {
+      return window.innerWidth <= 1024;
+    }
+
+    const slidesTrack = document.getElementById('slidesTrack');
+    const siteHeader = document.getElementById('siteHeader');
+    const hdrVol = document.getElementById('hdrVol');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const navButtons = Array.from(document.querySelectorAll('.hdr-nav-btn'));
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    /* ==========================================================================
+       8. SCRAMBLE DECRYPTION & DISPLAY TITLE FITTING
+       ========================================================================== */
+    const CIPHER_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZАБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩ0123456789/#+—';
+    const cipherTimers = new WeakMap();
+
+    function scrambleText(el, finalText, durationMs) {
+      if (!el) return;
+      const dur = durationMs || 420;
+      if (cipherTimers.has(el)) cancelAnimationFrame(cipherTimers.get(el));
+
+      const start = performance.now();
+      const len = finalText.length;
+
+      function tick(now) {
+        const progress = Math.min((now - start) / dur, 1);
+        const lockedCount = Math.floor(progress * len);
+        let out = '';
+
+        for (let i = 0; i < len; i++) {
+          const ch = finalText[i];
+          if (ch === ' ' || ch === '&' || ch === '/' || ch === '—' || ch === '.' || ch === ',' || i < lockedCount) {
+            out += ch;
+          } else {
+            out += CIPHER_CHARS[Math.floor(Math.random() * CIPHER_CHARS.length)];
+          }
+        }
+        el.textContent = out;
+
+        if (progress < 1) {
+          cipherTimers.set(el, requestAnimationFrame(tick));
+        } else {
+          el.textContent = finalText;
+        }
+      }
+      cipherTimers.set(el, requestAnimationFrame(tick));
+    }
+
+    function fitDisplayTitles() {
+      if (isMobileView()) {
+        document.querySelectorAll('.display-title').forEach(el => {
+          el.style.fontSize = '';
+          el.textContent = state.lang === 'ru' ? el.dataset.titleRu : el.dataset.titleEn;
+        });
+        return;
+      }
+
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const maxWidth = vw * 0.938;
+      const maxTitleH = Math.min(vh * 0.145, 138);
+
+      document.querySelectorAll('.display-title').forEach(el => {
+        const targetText = state.lang === 'ru' ? el.dataset.titleRu : el.dataset.titleEn;
+        const prev = el.textContent;
+        el.textContent = targetText;
+        el.style.fontSize = maxTitleH + 'px';
+        const w = el.scrollWidth;
+        if (w > maxWidth && w > 0) {
+          const fitted = Math.max(24, Math.floor(maxTitleH * (maxWidth / w)));
+          el.style.fontSize = fitted + 'px';
+        }
+        el.textContent = prev;
+      });
+    }
+
+    function triggerSlideTitleCipher(index) {
+      const slide = slides[index];
+      if (!slide) return;
+      const titleEl = slide.querySelector('.display-title');
+      if (titleEl) {
+        const target = state.lang === 'ru' ? titleEl.dataset.titleRu : titleEl.dataset.titleEn;
+        scrambleText(titleEl, target, 460);
+      }
+      scrambleText(hdrVol, '[ VOL. 0' + (index + 1) + ' / 0' + state.totalSlides + ' ]', 340);
+    }
+
+    /* ==========================================================================
+       9. DESKTOP SWIPE NAVIGATION & MOBILE SMOOTH SCROLL
+       ========================================================================== */
+    function updateHeaderState(index) {
+      siteHeader.classList.toggle('is-hero-tint', index === 0);
+      navButtons.forEach(btn => {
+        const target = Number(btn.dataset.go);
+        const isActive = target === index || (target === 4 && (index === 4 || index === 5));
+        btn.classList.toggle('is-active', isActive);
+      });
+    }
+
+    function closeMobileDrawer() {
+      mobileDrawer.classList.remove('is-open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenuBtn.textContent = I18N[state.lang].menuOpen;
+    }
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const open = mobileDrawer.classList.toggle('is-open');
+      mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      mobileMenuBtn.textContent = open ? I18N[state.lang].menuClose : I18N[state.lang].menuOpen;
+    });
+
+    function goToSlide(index) {
+      const clamped = Math.max(0, Math.min(state.totalSlides - 1, index));
+      closeMobileDrawer();
+
+      if (isMobileView()) {
+        const targetEl = document.getElementById('sec-' + clamped);
+        if (targetEl) {
+          const y = targetEl.getBoundingClientRect().top + window.scrollY - siteHeader.offsetHeight;
+          window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+        }
+        state.slide = clamped;
+        updateHeaderState(clamped);
+        return;
+      }
+
+      if (clamped === state.slide) return;
+      state.slide = clamped;
+      state.isTransitioning = true;
+      slidesTrack.style.transform = 'translate3d(0, -' + (clamped * 100) + 'dvh, 0)';
+      updateHeaderState(clamped);
+      triggerSlideTitleCipher(clamped);
+      setTimeout(() => { state.isTransitioning = false; }, 720);
+    }
+
+    let wheelLockUntil = 0;
+    window.addEventListener('wheel', e => {
+      if (isMobileView()) return; // Normal vertical scrolling on mobile
+      if (document.getElementById('workModal').classList.contains('is-open')) return;
+      if (e.target.closest('#bioScrollBox')) return;
+      if (state.archiveMode && e.target.closest('.archive-wrap')) return;
+      e.preventDefault();
+
+      const now = Date.now();
+      if (now < wheelLockUntil || state.isTransitioning) return;
+      if (Math.abs(e.deltaY) < 18) return;
+
+      wheelLockUntil = now + 760;
+      if (e.deltaY > 0) goToSlide(state.slide + 1);
+      else goToSlide(state.slide - 1);
+    }, { passive: false });
+
+    window.addEventListener('keydown', e => {
+      const modalOpen = document.getElementById('workModal').classList.contains('is-open');
+      if (modalOpen) {
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowRight') stepModal(1);
+        if (e.key === 'ArrowLeft') stepModal(-1);
+        return;
+      }
+      if (isMobileView()) return;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault();
+        goToSlide(state.slide + 1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        goToSlide(state.slide - 1);
+      }
+    });
+
+    document.querySelectorAll('[data-go]').forEach(el => {
+      el.addEventListener('click', () => goToSlide(Number(el.dataset.go)));
+    });
+
+    /* ==========================================================================
+       10. SECTION 02: WORKS & PROJECTS RENDERER
+       ========================================================================== */
+    function getFilteredWorks() {
+      if (state.filter === 'all') return WORKS_DATA;
+      return WORKS_DATA.filter(w => w.category === state.filter);
+    }
+
+    function updateSeriesDescription(animate) {
+      const el = document.getElementById('worksSeriesDesc');
+      const text = SERIES_DESCRIPTIONS[state.lang][state.filter] || SERIES_DESCRIPTIONS[state.lang].all;
+      if (animate) scrambleText(el, text, 420);
+      else el.textContent = text;
+    }
+
+    function renderWorks() {
+      const stage = document.getElementById('worksStage');
+      const pagingText = document.getElementById('worksPagingText');
+      const prevBtn = document.getElementById('worksPrevBtn');
+      const nextBtn = document.getElementById('worksNextBtn');
+      const list = getFilteredWorks();
+
+      prevBtn.textContent = I18N[state.lang].btnPrev;
+      nextBtn.textContent = I18N[state.lang].btnNext;
+
+      if (state.archiveMode) {
+        stage.innerHTML = `
+          <div class="archive-wrap">
+            <table class="archive-table">
+              <thead>
+                <tr>
+                  <th>${state.lang === 'ru' ? 'КОД' : 'CODE'}</th>
+                  <th>${state.lang === 'ru' ? 'НАЗВАНИЕ' : 'TITLE'}</th>
+                  <th>${state.lang === 'ru' ? 'ГОД' : 'YEAR'}</th>
+                  <th>${state.lang === 'ru' ? 'ФОРМАТ' : 'FORMAT'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(w => `
+                  <tr data-open-work="${w.id}" data-cursor="${w.isTgCard ? 'tg' : 'view'}">
+                    <td><strong>${w.code}</strong></td>
+                    <td>${w[state.lang].title}</td>
+                    <td>${w.year}</td>
+                    <td>${w[state.lang].tag}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        pagingText.textContent = state.lang === 'ru'
+          ? 'ТАБЛИЦА АРХИВА: ' + list.length + ' РАБОТ'
+          : 'ARCHIVE TABLE: ' + list.length + ' WORKS';
+      } else {
+        const perPage = 4;
+        const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+        if (state.page >= totalPages) state.page = 0;
+
+        const start = state.page * perPage;
+        const slice = list.slice(start, start + perPage);
+        const from = String(start + 1).padStart(2, '0');
+        const to = String(start + slice.length).padStart(2, '0');
+
+        pagingText.textContent = state.lang === 'ru'
+          ? 'ПОКАЗАНО ' + from + '–' + to + ' ИЗ ' + list.length + ' РАБОТ'
+          : 'SHOWING ' + from + '–' + to + ' OF ' + list.length + ' SELECTED';
+
+        stage.innerHTML = `
+          <div class="works-grid-2x2">
+            ${slice.map(w => `
+              <article class="work-card ${w.isTgCard ? 'work-card--tg' : ''}" data-open-work="${w.id}" data-cursor="${w.isTgCard ? 'tg' : 'view'}">
+                <div class="work-thumb photo-grain">
+                  <div class="work-img-color" data-img-target="${w.id}-color"></div>
+                  <div class="work-img-veil" data-img-target="${w.id}-veil"></div>
+                  <div class="work-scanline" aria-hidden="true"></div>
+                  ${w.isTgCard ? `
+                    <div class="tg-overlay">
+                      <div class="tg-year">2027</div>
+                      <div class="tg-link-badge">t.me/ArtRomanAndreevich [→]</div>
+                    </div>
+                  ` : ''}
+                </div>
+                <div class="work-cap">
+                  <div class="work-cap-left">
+                    <div class="work-title">${w.code} // ${w[state.lang].title} (${w.year})</div>
+                    <div class="work-mat">${w[state.lang].material}</div>
+                  </div>
+                  <div class="work-dim">${w[state.lang].tag}</div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        `;
+
+        slice.forEach(w => {
+          const pos = w.previewPos || '50% 50%';
+          mountSmartImage(stage.querySelector('[data-img-target="' + w.id + '-color"]'), w.fileBases, w.svg, w[state.lang].title, pos);
+          mountSmartImage(stage.querySelector('[data-img-target="' + w.id + '-veil"]'), w.fileBases, w.svg, w[state.lang].title, pos);
+        });
+      }
+
+      stage.querySelectorAll('[data-open-work]').forEach(el => {
+        el.addEventListener('click', () => {
+          const work = WORKS_DATA.find(item => item.id === el.dataset.openWork);
+          if (work && work.isTgCard) {
+            window.open(LINKS.tgChannel, '_blank', 'noopener,noreferrer');
+            return;
+          }
+          openWorkModalById(el.dataset.openWork);
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter;
+        state.page = 0;
+        document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        updateSeriesDescription(true);
+        renderWorks();
+      });
+    });
+
+    document.getElementById('archiveToggleBtn').addEventListener('click', e => {
+      state.archiveMode = !state.archiveMode;
+      e.currentTarget.textContent = state.archiveMode ? I18N[state.lang].gridView : I18N[state.lang].archiveView;
+      renderWorks();
+    });
+
+    function stepWorksPage(dir) {
+      const list = getFilteredWorks();
+      const totalPages = Math.max(1, Math.ceil(list.length / 4));
+      state.page = (state.page + dir + totalPages) % totalPages;
+      renderWorks();
+    }
+
+    document.getElementById('worksPrevBtn').addEventListener('click', () => stepWorksPage(-1));
+    document.getElementById('worksNextBtn').addEventListener('click', () => stepWorksPage(1));
+    document.getElementById('worksNextPageBtn').addEventListener('click', () => stepWorksPage(1));
+
+    /* ==========================================================================
+       11. LIGHTBOX MODAL (FULL UNCROPPED IMAGE + HOVER ZOOM 2.25× / CLICK 3.2×)
+       ========================================================================== */
+    const workModal = document.getElementById('workModal');
+    const modalMedia = document.getElementById('modalMedia');
+    const modalMediaInner = document.getElementById('modalMediaInner');
+    const modalZoomBadge = document.getElementById('modalZoomBadge');
+
+    function resetModalZoom() {
+      state.zoomDeep = false;
+      const target = modalMediaInner.firstElementChild;
+      if (target) {
+        target.style.transform = 'scale(1)';
+        target.style.transformOrigin = '50% 50%';
+      }
+      modalZoomBadge.textContent = I18N[state.lang].zoomBadge;
+    }
+
+    modalMedia.addEventListener('mousemove', e => {
+      if (isMobileView()) return;
+      const target = modalMediaInner.firstElementChild;
+      if (!target) return;
+      const rect = modalMedia.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      const scale = state.zoomDeep ? 3.2 : 2.25;
+      target.style.transformOrigin = x + '% ' + y + '%';
+      target.style.transform = 'scale(' + scale + ')';
+    });
+
+    modalMedia.addEventListener('mouseleave', resetModalZoom);
+
+    modalMedia.addEventListener('click', e => {
+      if (isMobileView()) return;
+      state.zoomDeep = !state.zoomDeep;
+      modalZoomBadge.textContent = state.zoomDeep ? I18N[state.lang].zoomBadgeActive : I18N[state.lang].zoomBadge;
+      const target = modalMediaInner.firstElementChild;
+      if (!target) return;
+      const rect = modalMedia.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      target.style.transformOrigin = x + '% ' + y + '%';
+      target.style.transform = 'scale(' + (state.zoomDeep ? 3.2 : 2.25) + ')';
+    });
+
+    function renderModalContent() {
+      resetModalZoom();
+      document.getElementById('modalPrevBtn').textContent = I18N[state.lang].btnPrev;
+      document.getElementById('modalNextBtn').textContent = I18N[state.lang].btnNext;
+      document.getElementById('modalLblYear').textContent = I18N[state.lang].modalLblYear;
+      document.getElementById('modalLblMat').textContent = I18N[state.lang].modalLblMat;
+      document.getElementById('modalLblDim').textContent = I18N[state.lang].modalLblDim;
+      document.getElementById('modalLblStatus').textContent = I18N[state.lang].modalLblStatus;
+
+      if (state.modalMode === 'way') {
+        const w = WAY_SLIDES[state.wayIndex];
+        mountSmartImage(modalMediaInner, w.fileBases, w.svg, w[state.lang], '50% 50%');
+        document.getElementById('modalCode').textContent = w.code;
+        document.getElementById('modalTitle').textContent = I18N[state.lang].wayCapTitle;
+        document.getElementById('modalYear').textContent = '2018–2026';
+        document.getElementById('modalMaterial').textContent = state.lang === 'ru' ? 'Процесс и выставки' : 'Studio process & exhibitions';
+        document.getElementById('modalDimensions').textContent = state.lang === 'ru' ? 'АРХИВ МАСТЕРСКОЙ' : 'STUDIO ARCHIVE';
+        document.getElementById('modalStatus').textContent = 'ROMANANDREEVICH';
+        document.getElementById('modalDesc').textContent = w[state.lang];
+        return;
+      }
+
+      const w = WORKS_DATA[state.modalWorkIndex];
+      mountSmartImage(modalMediaInner, w.fileBases, w.svg, w[state.lang].title, '50% 50%');
+      document.getElementById('modalCode').textContent = w.code;
+      document.getElementById('modalTitle').textContent = w[state.lang].title;
+      document.getElementById('modalYear').textContent = w.year;
+      document.getElementById('modalMaterial').textContent = w[state.lang].material;
+      document.getElementById('modalDimensions').textContent = w[state.lang].tag;
+      document.getElementById('modalStatus').textContent = w[state.lang].status;
+      document.getElementById('modalDesc').textContent = w[state.lang].desc;
+    }
+
+    function openWorkModalById(id) {
+      const idx = WORKS_DATA.findIndex(w => w.id === id);
+      state.modalMode = 'work';
+      state.modalWorkIndex = idx >= 0 ? idx : 0;
+      renderModalContent();
+      workModal.classList.add('is-open');
+      workModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function openWayModal() {
+      state.modalMode = 'way';
+      renderModalContent();
+      workModal.classList.add('is-open');
+      workModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      workModal.classList.remove('is-open');
+      workModal.setAttribute('aria-hidden', 'true');
+      resetModalZoom();
+    }
+
+    function stepModal(dir) {
+      if (state.modalMode === 'way') {
+        state.wayIndex = (state.wayIndex + dir + WAY_SLIDES.length) % WAY_SLIDES.length;
+        renderWaySlide();
+        renderModalContent();
+        return;
+      }
+      let next = state.modalWorkIndex;
+      for (let i = 0; i < WORKS_DATA.length; i++) {
+        next = (next + dir + WORKS_DATA.length) % WORKS_DATA.length;
+        if (!WORKS_DATA[next].isTgCard) break;
+      }
+      state.modalWorkIndex = next;
+      renderModalContent();
+    }
+
+    document.getElementById('heroArtTrigger').addEventListener('click', () => openWorkModalById('obj-001'));
+    document.getElementById('heroDetailsBtn').addEventListener('click', () => openWorkModalById('obj-001'));
+    document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+    document.getElementById('modalPrevBtn').addEventListener('click', () => stepModal(-1));
+    document.getElementById('modalNextBtn').addEventListener('click', () => stepModal(1));
+    workModal.addEventListener('click', e => { if (e.target === workModal) closeModal(); });
+
+    /* ==========================================================================
+       12. CREATION ARCHIVE SLIDESHOW (5s AUTO-ADVANCE, PAUSES ON HOVER)
+       ========================================================================== */
+    const WAY_INTERVAL_MS = 5000;
+    let wayElapsed = 0;
+    let wayLastTick = performance.now();
+
+    function renderWaySlide() {
+      const item = WAY_SLIDES[state.wayIndex];
+      mountSmartImage(document.getElementById('wayMediaSlot'), item.fileBases, item.svg, item[state.lang], '50% 50%');
+      document.getElementById('wayCounter').textContent = '[ ' + String(state.wayIndex + 1).padStart(2, '0') + ' / ' + String(WAY_SLIDES.length).padStart(2, '0') + ' ]';
+      wayElapsed = 0;
+    }
+
+    const wayFrame = document.getElementById('waySlideshowFrame');
+    wayFrame.addEventListener('mouseenter', () => { state.wayPaused = true; });
+    wayFrame.addEventListener('mouseleave', () => { state.wayPaused = false; });
+    wayFrame.addEventListener('click', openWayModal);
+
+    document.getElementById('wayPrevBtn').addEventListener('click', e => {
+      e.stopPropagation();
+      state.wayIndex = (state.wayIndex - 1 + WAY_SLIDES.length) % WAY_SLIDES.length;
+      renderWaySlide();
+    });
+
+    document.getElementById('wayNextBtn').addEventListener('click', e => {
+      e.stopPropagation();
+      state.wayIndex = (state.wayIndex + 1) % WAY_SLIDES.length;
+      renderWaySlide();
+    });
+
+    function tickWaySlideshow(now) {
+      const dt = now - wayLastTick;
+      wayLastTick = now;
+      const bar = document.getElementById('wayProgressBar');
+      if (bar && !state.wayPaused && !workModal.classList.contains('is-open')) {
+        wayElapsed += dt;
+        const pct = Math.min((wayElapsed / WAY_INTERVAL_MS) * 100, 100);
+        bar.style.width = pct + '%';
+        if (wayElapsed >= WAY_INTERVAL_MS) {
+          state.wayIndex = (state.wayIndex + 1) % WAY_SLIDES.length;
+          renderWaySlide();
+        }
+      }
+      requestAnimationFrame(tickWaySlideshow);
+    }
+
+    /* ==========================================================================
+       13. BIOGRAPHY, PROTECTED PORTRAIT, CV & PRESS RENDERERS
+       ========================================================================== */
+    const bioScrollBox = document.getElementById('bioScrollBox');
+    const bioProgressBar = document.getElementById('bioProgressBar');
+
+    function renderBiography() {
+      const list = BIO_PARAGRAPHS[state.lang];
+      bioScrollBox.innerHTML = list.map((p, idx) =>
+        idx === 0 ? '<p class="ed-lead">' + p + '</p>' : '<p class="ed-para">' + p + '</p>'
+      ).join('');
+      bioScrollBox.scrollTop = 0;
+      bioProgressBar.style.width = '0%';
+    }
+
+    bioScrollBox.addEventListener('scroll', () => {
+      const max = bioScrollBox.scrollHeight - bioScrollBox.clientHeight;
+      const pct = max > 0 ? (bioScrollBox.scrollTop / max) * 100 : 100;
+      bioProgressBar.style.width = pct + '%';
+    });
+
+    document.getElementById('bioScrollDownBtn').addEventListener('click', () => {
+      const max = bioScrollBox.scrollHeight - bioScrollBox.clientHeight;
+      if (bioScrollBox.scrollTop >= max - 12) {
+        bioScrollBox.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        bioScrollBox.scrollBy({ top: 220, behavior: 'smooth' });
+      }
+    });
+
+    const bioPortraitFrame = document.getElementById('bioPortraitFrame');
+    bioPortraitFrame.addEventListener('contextmenu', e => e.preventDefault());
+    bioPortraitFrame.addEventListener('dragstart', e => e.preventDefault());
+
+    function renderCV() {
+      const data = CV_DATA[state.lang];
+      const container = document.getElementById('cvContent');
+
+      const buildCol = col => `
+        <div class="rec-col">
+          ${col.map(block => `
+            <div class="rec-group" data-cv-group="${block.group}">
+              <h3 class="rec-heading">${block.heading}</h3>
+              ${block.items ? `
+                <ul class="rec-list">
+                  ${block.items.map(it => `
+                    <li class="rec-item"><span class="rec-year">${it.year}</span><span>${it.text}</span></li>
+                  `).join('')}
+                </ul>
+              ` : `<p class="contact-text">${block.text}</p>`}
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      container.innerHTML = buildCol(data.left) + buildCol(data.right);
+    }
+
+    function renderPress() {
+      const data = PRESS_DATA[state.lang];
+      const container = document.getElementById('pressContent');
+
+      const buildCol = col => `
+        <div class="rec-col">
+          ${col.map(block => `
+            <div class="rec-group" data-press-group="${block.group}">
+              <h3 class="rec-heading">${block.heading}</h3>
+              <ul class="rec-list">
+                ${block.items.map(it => `
+                  <li class="rec-item">
+                    <span class="rec-year">${it.year}</span>
+                    <span>
+                      ${it.text}
+                      ${it.link ? ` <a class="bracket-link" href="${it.link}" target="_blank" rel="noopener">${it.linkText}</a>` : ''}
+                    </span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      container.innerHTML = buildCol(data.left) + buildCol(data.right);
+    }
+
+    document.querySelectorAll('[data-cv-focus]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.cvFocus;
+        document.querySelectorAll('[data-cv-focus]').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        document.querySelectorAll('[data-cv-group]').forEach(g => {
+          g.classList.toggle('is-dimmed', target !== 'all' && g.dataset.cvGroup !== target);
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-press-focus]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.pressFocus;
+        document.querySelectorAll('[data-press-focus]').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        document.querySelectorAll('[data-press-group]').forEach(g => {
+          g.classList.toggle('is-dimmed', target !== 'all' && g.dataset.pressGroup !== target);
+        });
+      });
+    });
+
+    /* ==========================================================================
+       14. COPY EMAIL, TOAST & LANGUAGE SWITCHER
+       ========================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-show'), 2200);
+    }
+
+    function copyEmail() {
+      const ta = document.createElement('textarea');
+      ta.value = EMAIL_ADDR;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(I18N[state.lang].toastCopied + ': ' + EMAIL_ADDR);
+    }
+
+    document.getElementById('sideEmailBtn').addEventListener('click', copyEmail);
+    document.getElementById('emailCopyDisplay').addEventListener('click', copyEmail);
+
+    function applyTranslations() {
+      const dict = I18N[state.lang];
+      document.documentElement.lang = state.lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      mobileMenuBtn.textContent = mobileDrawer.classList.contains('is-open') ? dict.menuClose : dict.menuOpen;
+
+      // Bind dynamic links
+      document.getElementById('emailCopyDisplay').textContent = EMAIL_ADDR;
+      document.getElementById('emailMailtoLink').href = LINKS.mailto;
+      document.getElementById('sideTgDirect').href = LINKS.tgDirect;
+      document.getElementById('contactTgDirect').href = LINKS.tgDirect;
+      document.getElementById('sideTgChannel').href = LINKS.tgChannel;
+      document.getElementById('contactTgChannel').href = LINKS.tgChannel;
+      document.getElementById('sideVkLink').href = LINKS.vkProfile;
+      document.getElementById('contactVkLink').href = LINKS.vkProfile;
+      document.getElementById('sideIgLink').href = LINKS.instagram;
+      document.getElementById('contactIgLink').href = LINKS.instagram;
+
+      document.getElementById('fltAllBtn').textContent = state.lang === 'ru'
+        ? 'ВСЕ [ ' + WORKS_DATA.length + ' ]'
+        : 'ALL [ ' + WORKS_DATA.length + ' ]';
+
+      const heroWork = WORKS_DATA[0];
+      document.getElementById('heroObjTitle').textContent = 'OBJECT NO. 001 // ' + heroWork[state.lang].title;
+      document.getElementById('heroMaterial').textContent = heroWork[state.lang].material.toUpperCase();
+      document.getElementById('heroDimensions').textContent = heroWork[state.lang].tag;
+      document.getElementById('heroExhibition').textContent = heroWork[state.lang].status.toUpperCase();
+      document.getElementById('heroDesc').textContent = heroWork[state.lang].desc;
+
+      mountSmartImage(document.getElementById('heroArtTrigger'), heroWork.fileBases, heroWork.svg, 'SHOV', '50% 50%');
+      mountSmartImage(document.getElementById('bioPortraitSlot'), ['Портрет художника', 'Portrait'], 'portrait', 'Portrait', '50% 18%');
+
+      document.querySelectorAll('.display-title').forEach(el => {
+        el.textContent = state.lang === 'ru' ? el.dataset.titleRu : el.dataset.titleEn;
+      });
+
+      updateSeriesDescription(false);
+      renderWorks();
+      renderWaySlide();
+      renderBiography();
+      renderCV();
+      renderPress();
+      fitDisplayTitles();
+    }
+
+    document.querySelectorAll('[data-lang]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextLang = btn.dataset.lang;
+        if (nextLang === state.lang) return;
+        state.lang = nextLang;
+        document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('is-active', b.dataset.lang === nextLang));
+        applyTranslations();
+        if (!isMobileView()) triggerSlideTitleCipher(state.slide);
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      fitDisplayTitles();
+      if (!isMobileView()) {
+        slidesTrack.style.transform = 'translate3d(0, -' + (state.slide * 100) + 'dvh, 0)';
+      }
+    });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fitDisplayTitles);
+    }
+
+    /* ==========================================================================
+       15. ANTI-ALIASED MONOGRAM SCRAMBLE PRELOADER
+       ========================================================================== */
+    function runLogoPreloader() {
+      const preloader = document.getElementById('preloader');
+      const canvas = document.getElementById('preloaderCanvas');
+      const statusEl = document.getElementById('preloaderStatus');
+      if (!preloader || !canvas) return;
+
+      let finished = false;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = 645;
+      const H = 426;
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const logoPath = new Path2D(
+        'M 0 0 L 645 0 L 645 426 L 507 426 L 507 178 L 135 343 L 135 426 L 0 426 Z ' +
+        'M 135 136 L 262 136 L 135 192 Z'
+      );
+
+      const cell = 11;
+      const cols = Math.ceil(W / cell);
+      const rows = Math.ceil(H / cell);
+      const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#+—';
+      const cells = [];
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const wave = ((c / cols) * 0.45 + (r / rows) * 0.35 + Math.random() * 0.2) * 0.72;
+          cells.push({
+            x: c * cell,
+            y: r * cell,
+            delay: wave,
+            char: glyphs[Math.floor(Math.random() * glyphs.length)],
+            accent: Math.random() < 0.28
+          });
+        }
+      }
+
+      const duration = 1650;
+      const startTime = performance.now();
+
+      function dismissPreloader() {
+        if (finished) return;
+        finished = true;
+        preloader.classList.add('is-dissolving');
+        if (!isMobileView()) triggerSlideTitleCipher(0);
+        setTimeout(() => { preloader.style.display = 'none'; }, 560);
+      }
+
+      preloader.addEventListener('click', dismissPreloader);
+
+      function frame(now) {
+        if (finished) return;
+        const t = Math.min((now - startTime) / duration, 1);
+        statusEl.textContent = '[ ' + String(Math.round(t * 100)).padStart(2, '0') + '% ] // DECRYPTING ARCHIVE';
+
+        ctx.clearRect(0, 0, W, H);
+        ctx.save();
+        ctx.clip(logoPath, 'evenodd');
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        for (let i = 0; i < cells.length; i++) {
+          const item = cells[i];
+          const local = (t - item.delay) / 0.28;
+          if (local <= 0) continue;
+
+          if (local >= 1 || t >= 0.94) {
+            ctx.fillStyle = '#111111';
+            ctx.fillRect(item.x, item.y, cell + 0.8, cell + 0.8);
+          } else {
+            if (Math.random() < 0.45) item.char = glyphs[Math.floor(Math.random() * glyphs.length)];
+            ctx.font = local > 0.72 ? '600 10px "IBM Plex Mono", monospace' : '500 9.5px "IBM Plex Mono", monospace';
+            ctx.fillStyle = local > 0.72 ? '#111111' : (item.accent ? '#C85A32' : '#111111');
+            ctx.fillText(item.char, item.x + cell * 0.5, item.y + cell * 0.52);
+          }
+        }
+
+        if (t > 0.86) {
+          ctx.globalAlpha = Math.min((t - 0.86) / 0.14, 1);
+          ctx.fillStyle = '#111111';
+          ctx.fill(logoPath, 'evenodd');
+          ctx.globalAlpha = 1;
+        }
+        ctx.restore();
+
+        if (t < 1) requestAnimationFrame(frame);
+        else setTimeout(dismissPreloader, 240);
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    /* ==========================================================================
+       16. DECOUPLED TWO-LAYER CUSTOM CURSOR (DESKTOP ONLY, > 1024px)
+       ========================================================================== */
+    function initCustomCursor() {
+      if (!window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1025px)').matches) return;
+
+      const dotPos = document.getElementById('cursor-dot-pos');
+      const ringPos = document.getElementById('cursor-ring-pos');
+      const dotVis = document.getElementById('cursorDotVisual');
+      const ringVis = document.getElementById('cursorRingVisual');
+      const label = document.getElementById('cursorLabel');
+      if (!dotPos || !ringPos) return;
+
+      document.body.classList.add('has-custom-cursor');
+
+      let mx = window.innerWidth / 2;
+      let my = window.innerHeight / 2;
+      let rx = mx;
+      let ry = my;
+      let visible = false;
+
+      window.addEventListener('mousemove', e => {
+        if (isMobileView()) return;
+        mx = e.clientX;
+        my = e.clientY;
+        dotPos.style.transform = 'translate3d(' + mx + 'px, ' + my + 'px, 0)';
+
+        if (!visible) {
+          rx = mx;
+          ry = my;
+          ringPos.style.transform = 'translate3d(' + rx + 'px, ' + ry + 'px, 0)';
+          visible = true;
+          dotPos.style.opacity = '1';
+          ringPos.style.opacity = '1';
+        }
+
+        const hit = e.target.closest('[data-cursor], a, button, .archive-table tbody tr');
+        ringVis.classList.remove('is-hover', 'is-tag');
+
+        if (hit) {
+          const mode = hit.dataset.cursor;
+          if (mode === 'view') {
+            ringVis.classList.add('is-tag');
+            label.textContent = I18N[state.lang].cursorView;
+            dotVis.style.opacity = '0';
+          } else if (mode === 'tg') {
+            ringVis.classList.add('is-tag');
+            label.textContent = I18N[state.lang].cursorTg;
+            dotVis.style.opacity = '0';
+          } else if (mode === 'zoom') {
+            ringVis.classList.add('is-tag');
+            label.textContent = I18N[state.lang].cursorZoom;
+            dotVis.style.opacity = '0';
+          } else if (mode === 'copy') {
+            ringVis.classList.add('is-tag');
+            label.textContent = I18N[state.lang].cursorCopy;
+            dotVis.style.opacity = '0';
+          } else {
+            ringVis.classList.add('is-hover');
+            dotVis.style.opacity = '1';
+          }
+        } else {
+          dotVis.style.opacity = '1';
+        }
+      });
+
+      window.addEventListener('mouseleave', () => {
+        visible = false;
+        dotPos.style.opacity = '0';
+        ringPos.style.opacity = '0';
+      });
+
+      window.addEventListener('mousedown', () => {
+        ringVis.classList.add('is-down');
+        dotVis.classList.add('is-down');
+      });
+
+      window.addEventListener('mouseup', () => {
+        ringVis.classList.remove('is-down');
+        dotVis.classList.remove('is-down');
+      });
+
+      function loop() {
+        rx += (mx - rx) * 0.35;
+        ry += (my - ry) * 0.35;
+        ringPos.style.transform = 'translate3d(' + rx + 'px, ' + ry + 'px, 0)';
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    /* ==========================================================================
+       17. INITIALIZATION
+       ========================================================================== */
+    try {
+      applyTranslations();
+      updateHeaderState(0);
+      initCustomCursor();
+      runLogoPreloader();
+      requestAnimationFrame(tickWaySlideshow);
+    } catch (err) {
+      console.error('Portfolio init error:', err);
+      const p = document.getElementById('preloader');
+      if (p) p.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
